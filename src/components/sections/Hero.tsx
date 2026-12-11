@@ -12,15 +12,15 @@ export default function Hero() {
       id="home"
       className="relative flex flex-col justify-center overflow-hidden bg-[#050403] pt-10 pb-16 sm:pt-12 sm:pb-20 lg:min-h-[700px] lg:pt-12 lg:pb-24 scroll-mt-[68px]"
     >
-      {/* Dotted Globe + Warm Arc Background (clean vignette eliminates edge haze) */}
+      {/* Dotted Globe + Warm Arc Background darkened cleanly into #050403 */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-start justify-center overflow-hidden"
         style={{
           maskImage:
-            "radial-gradient(ellipse 68% 78% at 50% 52%, black 42%, transparent 88%)",
+            "radial-gradient(ellipse 64% 72% at 50% 50%, black 35%, transparent 82%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 68% 78% at 50% 52%, black 42%, transparent 88%)",
+            "radial-gradient(ellipse 64% 72% at 50% 50%, black 35%, transparent 82%)",
         }}
       >
         <Image
@@ -30,14 +30,18 @@ export default function Hero() {
           height={956}
           priority
           sizes="100vw"
-          className="-mt-6 h-auto w-full max-w-[1720px] scale-[1.06] select-none object-contain brightness-95 contrast-110 opacity-95"
+          className="-mt-6 h-auto w-full max-w-[1720px] scale-[1.06] select-none object-contain brightness-[0.82] contrast-125 opacity-85"
         />
       </div>
 
-      {/* Seamless Bottom Fade into Section 2 */}
+      {/* Subtle Darkening Overlay & Seamless Bottom Fade */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050403] via-[#050403]/70 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-[#050403]/30"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050403] via-[#050403]/80 to-transparent"
       />
 
       <div className="relative mx-auto w-full max-w-[1220px] px-6 sm:px-8">
@@ -76,7 +80,7 @@ export default function Hero() {
                 variant="primary"
                 size="md"
                 href="#signup"
-                className="min-w-[162px] rounded-lg px-6 py-2.5 text-[13px] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_24px_-4px_rgba(245,124,44,0.58)]"
+                className="min-w-[162px] rounded-lg px-6 py-2.5 text-[13px] shadow-[0_8px_22px_-4px_rgba(245,124,44,0.45)]"
               >
                 <Lock className="h-3.5 w-3.5" strokeWidth={2} />
                 <span>Sign In</span>
