@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Lock, Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -12,9 +13,52 @@ const navLinks = [
   { label: "Blog", href: "#blog" },
 ];
 
+function subscribeTheme(callback: () => void) {
+  window.addEventListener("inforisen-theme-change", callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener("inforisen-theme-change", callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function getThemeSnapshot(): "dark" | "light" {
+  try {
+    return window.localStorage.getItem("inforisen-theme") === "light"
+      ? "light"
+      : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
+function getThemeServerSnapshot(): "dark" | "light" {
+  return "dark";
+}
+
 export default function Navbar() {
-  const [darkMode, setDarkMode] = useState(true);
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot
+  );
+  const darkMode = theme === "dark";
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const next = darkMode ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      window.localStorage.setItem("inforisen-theme", next);
+    } catch {
+      // ignore storage errors
+    }
+    window.dispatchEvent(new Event("inforisen-theme-change"));
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#070605]/90 backdrop-blur-md">
@@ -51,20 +95,21 @@ export default function Navbar() {
 
           <button
             type="button"
-            onClick={() => setDarkMode(!darkMode)}
-            aria-label="Toggle theme"
-            aria-pressed={darkMode}
+            onClick={toggleTheme}
+            aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"}
+            aria-pressed={!darkMode}
+            title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
             className={`relative flex h-7 w-[52px] items-center rounded-full p-[3px] transition-all duration-300 cursor-pointer ${
               darkMode
                 ? "bg-gradient-to-r from-[#d96f21] via-[#f69c46] to-[#fde7a9] shadow-[0_0_16px_rgba(245,140,48,0.55)]"
-                : "border border-orange-500/35 bg-[#1b140f]"
+                : "border border-[#e8772e]/45 bg-[#fff3e6] shadow-[inset_0_1px_3px_rgba(232,119,46,0.18)]"
             }`}
           >
             <span
               className={`h-[22px] w-[22px] rounded-full transition-transform duration-300 ${
                 darkMode
                   ? "translate-x-[24px] bg-[#fff7ed] shadow-sm"
-                  : "translate-x-0 bg-orange-400"
+                  : "translate-x-0 bg-[#f08336] shadow-sm"
               }`}
             />
           </button>
@@ -82,49 +127,60 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Dropdown */}
-      {menuOpen && (
-        <div className="md:hidden border-t border-white/[0.08] bg-[#0b0806] px-4 py-4 space-y-3">
-          {navLinks.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-              className="block py-1.5 text-sm text-zinc-200 hover:text-[#f58232]"
-            >
-              {item.label}
-            </a>
-          ))}
-          <div className="pt-2 flex items-center justify-between border-t border-white/[0.08]">
-            <a
-              href="#signup"
-              onClick={() => setMenuOpen(false)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-100 hover:text-[#f58232]"
-            >
-              <Lock className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>Sign Up</span>
-            </a>
-            <button
-              type="button"
-              onClick={() => setDarkMode(!darkMode)}
-              aria-label="Toggle theme"
-              aria-pressed={darkMode}
-              className={`relative flex h-7 w-[52px] items-center rounded-full p-[3px] transition-all duration-300 cursor-pointer ${
-                darkMode
-                  ? "bg-gradient-to-r from-[#d96f21] via-[#f69c46] to-[#fde7a9] shadow-[0_0_14px_rgba(245,140,48,0.5)]"
-                  : "border border-orange-500/35 bg-[#1b140f]"
-              }`}
-            >
-              <span
-                className={`h-[22px] w-[22px] rounded-full transition-transform duration-300 ${
-                  darkMode
-                    ? "translate-x-[24px] bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)]"
-                    : "translate-x-0 bg-orange-400"
-                }`}
-              />
-            </button>
-          </div>
-        </div>
-      )}
+      <AnimatePresence initial={false}>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="overflow-hidden border-t border-white/[0.08] bg-[#0b0806] md:hidden"
+          >
+            <div className="space-y-3 px-4 py-4">
+              {navLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block py-1.5 text-sm text-zinc-200 transition-colors hover:text-[#f58232]"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <div className="flex items-center justify-between border-t border-white/[0.08] pt-2">
+                <a
+                  href="#signup"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-100 transition-colors hover:text-[#f58232]"
+                >
+                  <Lock className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <span>Sign Up</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"}
+                  aria-pressed={!darkMode}
+                  title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                  className={`relative flex h-7 w-[52px] items-center rounded-full p-[3px] transition-all duration-300 cursor-pointer ${
+                    darkMode
+                      ? "bg-gradient-to-r from-[#d96f21] via-[#f69c46] to-[#fde7a9] shadow-[0_0_14px_rgba(245,140,48,0.5)]"
+                      : "border border-[#e8772e]/45 bg-[#fff3e6] shadow-[inset_0_1px_3px_rgba(232,119,46,0.18)]"
+                  }`}
+                >
+                  <span
+                    className={`h-[22px] w-[22px] rounded-full transition-transform duration-300 ${
+                      darkMode
+                        ? "translate-x-[24px] bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)]"
+                        : "translate-x-0 bg-[#f08336] shadow-sm"
+                    }`}
+                  />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

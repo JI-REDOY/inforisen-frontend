@@ -268,13 +268,13 @@ export default function Services() {
         </div>
 
         {/* Active Platform Showcase Card */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activePlatform.id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.28, ease: "easeOut" }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="relative overflow-hidden rounded-2xl border border-[#8a522d]/65 bg-[#131211]/95 px-6 py-6 sm:px-10 sm:py-7 lg:px-12 lg:py-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
           >
             {/* Subtle Matte Micro-Grain Texture */}

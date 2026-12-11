@@ -48,9 +48,9 @@ export default function Hero() {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-4">
           {/* Left Copy */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-4 text-center lg:col-span-6 lg:-mt-4 lg:text-left"
           >
             <div className="inline-flex items-center rounded-md border border-[#5e3f29]/75 bg-[#1e150f]/90 px-3 py-1 text-[10.5px] font-medium tracking-wider text-[#d8894c]">
@@ -98,9 +98,9 @@ export default function Hero() {
 
           {/* Right Hero Visual */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex items-center justify-center lg:col-span-6 lg:justify-end"
           >
             <Image

@@ -184,7 +184,7 @@ function AnimatedStatValue({
   fallback: string;
   active: boolean;
 }) {
-  const [display, setDisplay] = useState<string>(fallback);
+  const [display, setDisplay] = useState<string>("0");
 
   useEffect(() => {
     if (!active) return;
@@ -193,12 +193,8 @@ function AnimatedStatValue({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (prefersReducedMotion) {
-      return;
-    }
-
     let rafId = 0;
-    const duration = 900;
+    const duration = prefersReducedMotion ? 1 : 900;
     const startTime = performance.now();
 
     const tick = (now: number) => {
@@ -221,7 +217,7 @@ function AnimatedStatValue({
 
 export default function StatsBar() {
   const gridRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(gridRef, { once: true, amount: 0.25 });
+  const inView = useInView(gridRef, { once: true, amount: 0.12 });
 
   return (
     <section
@@ -247,10 +243,10 @@ export default function StatsBar() {
         {/* Top Row: Geist Mono Headline Left + Paragraph & CTA Right */}
         <div className="mb-16 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="relative space-y-3.5 lg:col-span-6"
           >
             <span className="inline-flex items-center rounded-md border border-[#5e3f29]/75 bg-[#1e150f]/90 px-3 py-1 text-[10px] font-medium text-[#d8894c]">
@@ -271,10 +267,10 @@ export default function StatsBar() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-5 lg:col-span-6 lg:pt-8"
           >
             <p className="max-w-[460px] text-[13px] leading-[1.7] text-[#c7c0ba] sm:text-[13.5px]">
@@ -305,15 +301,16 @@ export default function StatsBar() {
           {stats.map((item, idx) => (
             <motion.div
               key={item.label}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ y: -4 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{
-                duration: 0.45,
-                delay: idx * 0.06,
-                ease: "easeOut",
+                duration: 0.4,
+                delay: idx * 0.05,
+                ease: [0.22, 1, 0.36, 1],
               }}
-              className="group relative flex min-h-[152px] w-[calc(50%-8px)] flex-col items-center justify-center overflow-hidden rounded-xl border border-white/[0.14] bg-[#181412]/95 px-4 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#e8772e]/65 hover:shadow-[0_14px_34px_-10px_rgba(232,119,46,0.34)] sm:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)]"
+              className="group relative flex min-h-[152px] w-[calc(50%-8px)] flex-col items-center justify-center overflow-hidden rounded-xl border border-white/[0.14] bg-[#181412]/95 px-4 py-6 text-center transition-[border-color,box-shadow] duration-300 hover:border-[#e8772e]/65 hover:shadow-[0_14px_34px_-10px_rgba(232,119,46,0.34)] sm:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)]"
             >
               {/* Alternating Warm Corner Flare inside each card */}
               <div

@@ -138,19 +138,19 @@ export default function WhoCanBenefit() {
         </motion.div>
 
         {/* 3 Feature Cards */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={page}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.28, ease: "easeOut" }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-1 gap-5 md:grid-cols-3"
           >
             {featurePages[page].map((item) => (
               <div
                 key={item.title}
-                className="group flex min-h-[295px] flex-col rounded-2xl border-[1.5px] border-[#9a623a]/80 bg-[#1e1b1a]/95 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#f08336] hover:shadow-[0_14px_34px_-10px_rgba(232,119,46,0.28)] sm:p-7"
+                className="group flex min-h-[295px] flex-col rounded-2xl border-[1.5px] border-[#9a623a]/80 bg-[#1e1b1a]/95 p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#f08336] hover:shadow-[0_14px_34px_-10px_rgba(232,119,46,0.28)] sm:p-7"
               >
                 <div
                   className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${

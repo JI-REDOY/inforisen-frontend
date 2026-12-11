@@ -53,3 +53,398 @@
   border-color: rgba(249, 115, 22, 0.55);
   box-shadow: 0 10px 30px -10px rgba(249, 115, 22, 0.22);
 }
+
+@media (min-width: 1024px) {
+  .lg-edge-fade {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 16%,
+      black 84%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 16%,
+      black 84%,
+      transparent 100%
+    );
+  }
+}
+
+/* ==========================================================================
+   Light / White Theme (strictly scoped to html[data-theme="light"] —
+   default Dark Mode remains 100% untouched)
+   ========================================================================== */
+html[data-theme="light"] {
+  --bg-primary: #fcfaf7;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --text-primary: #181310;
+  --text-muted: #5c524a;
+  color-scheme: light;
+}
+
+html[data-theme="light"],
+html[data-theme="light"] body,
+html[data-theme="light"] body > div {
+  background-color: #fcfaf7 !important;
+  color: #181310 !important;
+}
+
+/* Header & Mobile Dropdown */
+html[data-theme="light"] header {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-bottom-color: rgba(24, 18, 14, 0.08) !important;
+  box-shadow: 0 4px 20px -10px rgba(24, 16, 10, 0.08);
+}
+
+html[data-theme="light"] header div[class*="bg-[#0b0806]"] {
+  background-color: #ffffff !important;
+  border-top-color: rgba(24, 18, 14, 0.08) !important;
+}
+
+html[data-theme="light"] header button[aria-label="Toggle Menu"] {
+  border-color: rgba(24, 18, 14, 0.16) !important;
+  color: #181310 !important;
+}
+
+/* Section Canvases (Alternating Warm White & Subtle Cream) */
+html[data-theme="light"] section,
+html[data-theme="light"] footer {
+  background-color: #fcfaf7 !important;
+  border-color: rgba(24, 18, 14, 0.07) !important;
+}
+
+html[data-theme="light"] #services,
+html[data-theme="light"] #trusted-by,
+html[data-theme="light"] #key-features,
+html[data-theme="light"] #testimonials,
+html[data-theme="light"] #blog {
+  background-color: #f6f1eb !important;
+}
+
+/* Base Ink Typography on Light Background */
+html[data-theme="light"] .text-white,
+html[data-theme="light"] .text-zinc-100,
+html[data-theme="light"] .text-zinc-200 {
+  color: #181310 !important;
+}
+
+html[data-theme="light"] .text-zinc-300,
+html[data-theme="light"] .text-zinc-300\/90,
+html[data-theme="light"] .text-\[\#c7c0ba\],
+html[data-theme="light"] .text-\[\#b5aca3\],
+html[data-theme="light"] .text-\[\#a9a19a\] {
+  color: #544b44 !important;
+}
+
+html[data-theme="light"] .text-zinc-400 {
+  color: #6b6159 !important;
+}
+
+html[data-theme="light"] .text-\[\#d4c4b5\]\/80 {
+  color: rgba(214, 114, 42, 0.65) !important;
+}
+
+/* Center Star inside HeaderSparkles */
+html[data-theme="light"] [aria-hidden="true"] svg.text-white {
+  color: #e8772e !important;
+}
+
+/* Section Tag Pills */
+html[data-theme="light"] span[class*="bg-[#1e150f]"],
+html[data-theme="light"] div[class*="bg-[#1e150f]"] {
+  background-color: rgba(232, 119, 46, 0.1) !important;
+  border-color: rgba(232, 119, 46, 0.34) !important;
+  color: #c95d16 !important;
+}
+
+/* Preserve Crisp White Text on Orange Gradient CTAs, Active Tabs, Accordions, & Brand Icons */
+html[data-theme="light"] [class*="from-[#ff9e5e]"],
+html[data-theme="light"] [class*="from-[#ff9e5e]"] *,
+html[data-theme="light"] [class*="from-[#f78a40]"],
+html[data-theme="light"] [class*="from-[#f78a40]"] *,
+html[data-theme="light"] [class*="bg-[#f08336]"],
+html[data-theme="light"] [class*="bg-[#f08336]"] *,
+html[data-theme="light"] #services button span[class*="rounded-full"] svg {
+  color: #ffffff !important;
+}
+
+/* Keep White Minus Badge Icon Orange inside Active Accordion */
+html[data-theme="light"] [class*="from-[#f78a40]"] .bg-white,
+html[data-theme="light"] [class*="from-[#f78a40]"] .bg-white * {
+  background-color: #ffffff !important;
+  color: #ea6e22 !important;
+}
+
+/* Outline / Secondary Buttons on Light Mode */
+html[data-theme="light"] a[class*="bg-[#0d0a08]"],
+html[data-theme="light"] a[class*="bg-[#14110f]"],
+html[data-theme="light"] button[class*="bg-[#0c0a08]"] {
+  background-color: #ffffff !important;
+  border-color: rgba(232, 119, 46, 0.45) !important;
+  color: #181310 !important;
+  box-shadow: 0 4px 14px -4px rgba(24, 16, 10, 0.08);
+}
+
+html[data-theme="light"] a[class*="bg-[#14110f]"] {
+  color: #d4631a !important;
+}
+
+html[data-theme="light"] a[class*="bg-[#0d0a08]"]:hover,
+html[data-theme="light"] a[class*="bg-[#14110f]"]:hover {
+  background-color: #fff4eb !important;
+  border-color: #e8772e !important;
+}
+
+/* Hero Background Globe & Fades */
+html[data-theme="light"] #home img[src*="hero-bg-globe"] {
+  filter: invert(1) hue-rotate(180deg) saturate(1.6);
+  opacity: 0.24 !important;
+}
+
+html[data-theme="light"] #home .bg-\[\#050403\]\/30 {
+  background-color: rgba(252, 250, 247, 0.25) !important;
+}
+
+html[data-theme="light"] #home [class*="from-[#050403]"] {
+  background-image: linear-gradient(
+    to top,
+    #fcfaf7 0%,
+    rgba(252, 250, 247, 0.85) 50%,
+    transparent 100%
+  ) !important;
+}
+
+/* StatsBar Cards & Side Wing Glows */
+html[data-theme="light"] #stats div[class*="bg-[#181412]"] {
+  background-color: #ffffff !important;
+  border-color: rgba(232, 119, 46, 0.26) !important;
+  box-shadow: 0 12px 30px -12px rgba(24, 16, 10, 0.09);
+}
+
+html[data-theme="light"] #stats div[class*="bg-[radial-gradient(ellipse_at_bottom"] {
+  opacity: 0.24 !important;
+}
+
+html[data-theme="light"] #stats > div[aria-hidden="true"] {
+  opacity: 0.28 !important;
+}
+
+/* Services Section: Background, Tabs & Showcase Card */
+html[data-theme="light"] #services img[src*="services-bg"] {
+  filter: invert(1);
+  opacity: 0.07 !important;
+}
+
+html[data-theme="light"] #services div[class*="bg-[#0c0b0b]"] {
+  background-color: rgba(246, 241, 235, 0.35) !important;
+}
+
+html[data-theme="light"] #services button[class*="bg-[#0e0c0a]"] {
+  background-color: #ffffff !important;
+  border-color: rgba(232, 119, 46, 0.28) !important;
+  color: #27201b !important;
+  box-shadow: 0 4px 12px -4px rgba(24, 16, 10, 0.07);
+}
+
+html[data-theme="light"] #services button[class*="bg-[#0e0c0a]"]:hover {
+  background-color: #fff4eb !important;
+  border-color: #e8772e !important;
+}
+
+html[data-theme="light"] #services div[class*="bg-[#131211]"] {
+  background-color: #ffffff !important;
+  border-color: rgba(232, 119, 46, 0.3) !important;
+  box-shadow: 0 18px 44px -18px rgba(24, 16, 10, 0.12) !important;
+}
+
+/* HowItWorks Section */
+html[data-theme="light"] #how-it-works img[src*="how-it-works-bg"] {
+  filter: invert(1);
+  opacity: 0.12 !important;
+}
+
+html[data-theme="light"] #how-it-works [class*="from-[#050403]"] {
+  background-image: linear-gradient(to top, #fcfaf7, transparent) !important;
+}
+
+html[data-theme="light"] #how-it-works div[class*="bg-[#191615]"] {
+  background-color: #ffffff !important;
+  border-color: rgba(232, 119, 46, 0.28) !important;
+  box-shadow: 0 12px 30px -12px rgba(24, 16, 10, 0.09);
+}
+
+/* Key Features & Testimonials Cards */
+html[data-theme="light"] #key-features div[class*="bg-[#1e1b1a]"],
+html[data-theme="light"] #testimonials div[class*="bg-[#1e1b1a]"] {
+  background-color: #ffffff !important;
+  border-color: rgba(232, 119, 46, 0.28) !important;
+  box-shadow: 0 12px 30px -12px rgba(24, 16, 10, 0.09);
+}
+
+html[data-theme="light"] #key-features div[class*="bg-[#171413]"],
+html[data-theme="light"] #testimonials div[class*="bg-[#171413]"] {
+  background-color: #fff4eb !important;
+  border-color: rgba(232, 119, 46, 0.35) !important;
+}
+
+html[data-theme="light"] #key-features button[class*="bg-white/25"],
+html[data-theme="light"] #testimonials button[class*="bg-white/25"] {
+  background-color: rgba(24, 18, 14, 0.2) !important;
+}
+
+/* Story Intro (EarnMoney) & Affiliate (BestSMM) Light Rays & Fades */
+html[data-theme="light"] #story-intro [class*="from-[#050403]"] {
+  background-image: linear-gradient(to bottom, #fcfaf7, transparent) !important;
+}
+
+html[data-theme="light"] #story-intro [class*="bg-gradient-to-t"] {
+  background-image: linear-gradient(to top, #fcfaf7, transparent) !important;
+}
+
+html[data-theme="light"] #story-intro > div[aria-hidden="true"] > div[class*="rotate-"],
+html[data-theme="light"] #affiliate > div[aria-hidden="true"] > div[class*="rotate-"] {
+  opacity: 0.22 !important;
+}
+
+/* PanelFeatures (3x3 Advantages Cards) */
+html[data-theme="light"] #features img[src*="bg-glow"] {
+  opacity: 0.16 !important;
+}
+
+html[data-theme="light"] #features div[class*="from-[#452613]"] {
+  background-image: linear-gradient(180deg, #fff3e7 0%, #ffffff 100%) !important;
+  border-color: rgba(232, 119, 46, 0.28) !important;
+  box-shadow: 0 12px 28px -12px rgba(24, 16, 10, 0.08);
+}
+
+html[data-theme="light"] #features div[class*="from-[#090705]"] {
+  background-image: linear-gradient(180deg, #ffffff 0%, #fff3e7 100%) !important;
+  border-color: rgba(232, 119, 46, 0.28) !important;
+  box-shadow: 0 12px 28px -12px rgba(24, 16, 10, 0.08);
+}
+
+html[data-theme="light"] #features div[class*="bg-[#1a130e]"],
+html[data-theme="light"] #features div[class*="bg-[#120e0b]"] {
+  background-color: #fff4eb !important;
+  border-color: rgba(232, 119, 46, 0.35) !important;
+}
+
+/* Advantages & FAQ Accordions */
+html[data-theme="light"] #advantages img[src*="who-can-benefit-waves"] {
+  opacity: 0.22 !important;
+}
+
+html[data-theme="light"] #faq div[class*="bg-[#070504]"] {
+  background-color: rgba(252, 250, 247, 0.88) !important;
+}
+
+html[data-theme="light"] #advantages div[class*="border-[#6e4529]"],
+html[data-theme="light"] #faq div[class*="border-[#6e4529]"] {
+  border-bottom-color: rgba(232, 119, 46, 0.25) !important;
+}
+
+/* TrustedBy Glass Cards */
+html[data-theme="light"] #trusted-by img[src*="trusted-by-bg"] {
+  opacity: 0.16 !important;
+}
+
+html[data-theme="light"] #trusted-by div[class*="bg-[#0b0704]"] {
+  background-color: rgba(246, 241, 235, 0.55) !important;
+}
+
+html[data-theme="light"] #trusted-by div[class*="backdrop-blur-xl"] {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  border-color: rgba(232, 119, 46, 0.34) !important;
+  box-shadow: 0 14px 36px -14px rgba(24, 16, 10, 0.12) !important;
+}
+
+/* Client Feedback (Countries) Speech Bubbles & Slider */
+html[data-theme="light"] #client-feedback div[class*="from-[#171513]"] {
+  background-image: linear-gradient(180deg, #ffffff 0%, #fffaf5 100%) !important;
+  border-color: rgba(232, 119, 46, 0.3) !important;
+  box-shadow: 0 12px 28px -12px rgba(24, 16, 10, 0.09);
+}
+
+html[data-theme="light"] #client-feedback div[class*="bg-white/[0.08]"] {
+  background-color: #fff3e6 !important;
+  color: #e8772e !important;
+}
+
+html[data-theme="light"] #client-feedback div[class*="border-t-[#26201c]"] {
+  border-top-color: #f0d7c2 !important;
+}
+
+html[data-theme="light"] #client-feedback img[src*="testimonial-author"] {
+  filter: brightness(0.84) contrast(1.15);
+}
+
+html[data-theme="light"] #client-feedback div[class*="bg-white/15"] {
+  background-color: rgba(24, 18, 14, 0.12) !important;
+}
+
+html[data-theme="light"] #client-feedback button[class*="bg-[#050403]"] {
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] #client-feedback button[class*="bg-white/30"] {
+  background-color: rgba(24, 18, 14, 0.25) !important;
+}
+
+/* Countries Timeline (Story) */
+html[data-theme="light"] #story div[class*="bg-[#100e0d]"] {
+  background-color: #ffffff !important;
+  border-color: rgba(232, 119, 46, 0.32) !important;
+  box-shadow: 0 12px 30px -12px rgba(24, 16, 10, 0.09);
+}
+
+html[data-theme="light"] #story svg.text-\[\#d8cfc7\]\/80 {
+  color: rgba(168, 95, 42, 0.75) !important;
+}
+
+html[data-theme="light"] #story span[class*="border-[#d8cfc7]"] {
+  border-color: rgba(168, 95, 42, 0.45) !important;
+}
+
+/* Keep Bottom Countries Flags Container Dark so Baked White PNG Text Stays Crisp */
+html[data-theme="light"] #story div[class*="bg-[#161412]"] {
+  background-color: #1c1612 !important;
+  border-color: rgba(232, 119, 46, 0.28) !important;
+  box-shadow: 0 14px 32px -12px rgba(24, 16, 10, 0.18);
+}
+
+/* Ecosystem (Pay Station & EPS) */
+html[data-theme="light"] #ecosystem div[class*="bg-[#080605]"] {
+  background-color: #ffffff !important;
+  border-color: rgba(232, 119, 46, 0.32) !important;
+  box-shadow: 0 12px 30px -14px rgba(24, 16, 10, 0.08);
+}
+
+html[data-theme="light"] #ecosystem div[class*="bg-[#050403]"] {
+  background-color: #fcfaf7 !important;
+}
+
+/* Footer Light Theme */
+html[data-theme="light"] #footer {
+  border-top: 1px solid rgba(232, 119, 46, 0.18);
+}
+
+html[data-theme="light"] #footer img[src*="footer-brand"] {
+  filter: brightness(0.42) contrast(1.45) saturate(1.65);
+}
+
+html[data-theme="light"] #footer div[class*="border-[#7a4b2a]"] {
+  border-bottom-color: rgba(232, 119, 46, 0.24) !important;
+}
+
+html[data-theme="light"] #footer div[class*="bg-black/20"] {
+  background-color: rgba(255, 255, 255, 0.48) !important;
+  border-top-color: rgba(232, 119, 46, 0.16) !important;
+}
+
+html[data-theme="light"] #footer a:hover {
+  color: #e8772e !important;
+}

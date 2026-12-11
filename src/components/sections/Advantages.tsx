@@ -86,10 +86,10 @@ export default function Advantages() {
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-3.5 text-center lg:col-span-5 lg:pt-2 lg:text-left"
           >
             <LeftSparkles />
@@ -130,7 +130,7 @@ export default function Advantages() {
               return (
                 <div
                   key={item.title}
-                  className={`transition-all duration-300 ${
+                  className={`transition-colors duration-200 ${
                     isOpen
                       ? "mb-1 overflow-hidden rounded-xl bg-gradient-to-b from-[#f78a40] via-[#ea6e22] to-[#d95712] shadow-[0_14px_34px_-6px_rgba(234,110,34,0.45)]"
                       : "border-b border-[#6e4529]/55"
@@ -140,19 +140,19 @@ export default function Advantages() {
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                     aria-expanded={isOpen}
-                    className={`flex w-full items-center justify-between gap-4 text-left cursor-pointer ${
-                      isOpen ? "px-5 pt-5 pb-2.5 sm:px-6" : "px-3 py-4"
+                    className={`flex w-full items-center justify-between gap-4 px-5 text-left cursor-pointer sm:px-6 ${
+                      isOpen ? "pt-4 pb-2" : "py-4"
                     }`}
                   >
                     <span
-                      className={`text-[13.5px] font-semibold tracking-tight sm:text-[14.5px] ${
+                      className={`text-[13.5px] font-semibold tracking-tight transition-colors duration-200 sm:text-[14.5px] ${
                         isOpen ? "text-white" : "text-zinc-100 hover:text-[#f08336]"
                       }`}
                     >
                       {item.title}
                     </span>
                     <span
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] transition-colors ${
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] transition-colors duration-200 ${
                         isOpen
                           ? "bg-white text-[#ea6e22]"
                           : "bg-[#f08336] text-white"
@@ -172,7 +172,7 @@ export default function Advantages() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: "easeOut" }}
+                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
                         <p className="px-5 pb-5 text-[11.5px] leading-[1.68] text-white/95 sm:px-6 sm:text-[12px]">

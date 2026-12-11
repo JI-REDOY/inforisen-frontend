@@ -58,10 +58,10 @@ export default function TrustedBy() {
 
       <div className="relative mx-auto w-full max-w-[980px] px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-10 max-w-2xl text-center"
         >
           <HeaderSparkles />
@@ -79,11 +79,12 @@ export default function TrustedBy() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           {/* Google Card */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.45 }}
-            className="group relative flex min-h-[168px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#b87b4e]/60 bg-white/[0.04] px-6 py-8 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#f08336]/80"
+            whileHover={{ y: -4 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            className="group relative flex min-h-[168px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#b87b4e]/60 bg-white/[0.04] px-6 py-8 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-[border-color,box-shadow] duration-300 hover:border-[#f08336]/80"
           >
             <div
               aria-hidden="true"
@@ -108,11 +109,12 @@ export default function TrustedBy() {
 
           {/* Trustpilot Card */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="group relative flex min-h-[168px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#b87b4e]/60 bg-white/[0.04] px-6 py-8 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#f08336]/80"
+            whileHover={{ y: -4 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.42, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            className="group relative flex min-h-[168px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#b87b4e]/60 bg-white/[0.04] px-6 py-8 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-[border-color,box-shadow] duration-300 hover:border-[#f08336]/80"
           >
             <div
               aria-hidden="true"
@@ -135,11 +137,12 @@ export default function TrustedBy() {
 
           {/* Facebook Card */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.45, delay: 0.16 }}
-            className="group relative flex min-h-[168px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#b87b4e]/60 bg-white/[0.04] px-6 py-8 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#f08336]/80"
+            whileHover={{ y: -4 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.42, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="group relative flex min-h-[168px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#b87b4e]/60 bg-white/[0.04] px-6 py-8 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-[border-color,box-shadow] duration-300 hover:border-[#f08336]/80"
           >
             <div
               aria-hidden="true"

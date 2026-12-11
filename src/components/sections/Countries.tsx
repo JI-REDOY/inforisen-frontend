@@ -93,16 +93,8 @@ export default function Countries() {
           </p>
         </motion.div>
 
-        {/* Horizontal Speech-Bubble Cards Track (2 Focused Center + Peeking Dimmed Sides) */}
-        <div
-          className="relative overflow-hidden py-2"
-          style={{
-            maskImage:
-              "linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%)",
-          }}
-        >
+        {/* Horizontal Speech-Bubble Cards Track (2 Focused Center + Peeking Dimmed Sides on Desktop) */}
+        <div className="lg-edge-fade relative overflow-hidden py-2">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
             {feedbackCards.map((card, idx) => {
               const isFocused = idx === sliderStep || idx === sliderStep + 1;
@@ -113,7 +105,9 @@ export default function Countries() {
                   whileHover={{ y: -3 }}
                   transition={{ duration: 0.25 }}
                   className={`flex flex-col cursor-pointer transition-opacity duration-300 ${
-                    isFocused ? "opacity-100" : "opacity-35 hover:opacity-65"
+                    isFocused
+                      ? "opacity-100"
+                      : "opacity-100 lg:opacity-35 lg:hover:opacity-65"
                   }`}
                 >
                   {/* Speech Bubble Card */}
@@ -156,7 +150,7 @@ export default function Countries() {
           <div className="relative flex items-center">
             <div className="h-[5px] w-full overflow-hidden rounded-full bg-white/15">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#4ade80] via-[#fb923c] to-[#fde047] transition-all duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-[#4ade80] via-[#fb923c] to-[#fde047] transition-[width] duration-300 ease-out"
                 style={{ width: `${(sliderStep + 1) * 32}%` }}
               />
             </div>
@@ -169,7 +163,7 @@ export default function Countries() {
                 onClick={() => setSliderStep(step)}
                 aria-label={`Focus testimonial group ${step + 1}`}
                 style={{ left: `${(step + 1) * 32}%` }}
-                className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 cursor-pointer ${
+                className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-[background-color,box-shadow,width,height] duration-200 cursor-pointer ${
                   sliderStep === step
                     ? "h-4 w-4 border-2 border-[#a855f7] bg-[#050403] ring-2 ring-[#f97316]/80"
                     : "h-2.5 w-0.5 bg-white/30 hover:bg-white/70"

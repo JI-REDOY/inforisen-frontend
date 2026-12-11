@@ -56,10 +56,10 @@ export default function BestSMM() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Left Content */}
           <motion.div
-            initial={{ opacity: 0, x: -18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-3.5 text-center lg:col-span-6 lg:text-left"
           >
             <LeftSparkles />
@@ -103,10 +103,10 @@ export default function BestSMM() {
 
           {/* Right Exact 3-Layer Visual Composition matching Figma */}
           <motion.div
-            initial={{ opacity: 0, x: 18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex justify-center pt-10 lg:col-span-6 lg:justify-end"
           >
             <div className="relative w-[270px] sm:w-[305px]">
@@ -137,7 +137,7 @@ export default function BestSMM() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute -bottom-5 -left-10 z-20 w-[112px] sm:-left-12 sm:w-[126px]"
+                className="absolute -bottom-5 -left-4 z-20 w-[104px] sm:-left-12 sm:w-[126px]"
               >
                 <Image
                   src="/images/affiliate-panel.png"
@@ -157,7 +157,7 @@ export default function BestSMM() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute -right-8 -top-9 z-20 w-[118px] sm:-right-10 sm:w-[132px]"
+                className="absolute -right-4 -top-8 z-20 w-[108px] sm:-right-10 sm:-top-9 sm:w-[132px]"
               >
                 <Image
                   src="/images/affiliate-network.png"

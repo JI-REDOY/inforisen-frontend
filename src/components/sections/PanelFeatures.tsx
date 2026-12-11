@@ -172,10 +172,10 @@ export default function PanelFeatures() {
 
       <div className="relative mx-auto w-full max-w-[980px] px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-11 max-w-2xl text-center"
         >
           <HeaderSparkles />
@@ -201,15 +201,16 @@ export default function PanelFeatures() {
           {advantages.map((item, idx) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
+              whileHover={{ y: -4 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{
                 duration: 0.4,
-                delay: idx * 0.04,
-                ease: "easeOut",
+                delay: idx * 0.035,
+                ease: [0.22, 1, 0.36, 1],
               }}
-              className={`group relative overflow-hidden rounded-2xl border border-[#804c2a]/55 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#f08336]/80 hover:shadow-[0_14px_34px_-10px_rgba(232,119,46,0.3)] ${
+              className={`group relative overflow-hidden rounded-2xl border border-[#804c2a]/55 p-6 transition-[border-color,box-shadow] duration-300 hover:border-[#f08336]/80 hover:shadow-[0_14px_34px_-10px_rgba(232,119,46,0.3)] ${
                 item.gradientDirection === "top"
                   ? "bg-gradient-to-b from-[#452613] via-[#1c110a] to-[#080604]"
                   : "bg-gradient-to-b from-[#090705] via-[#1a100a] to-[#452613]"

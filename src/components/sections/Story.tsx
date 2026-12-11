@@ -108,10 +108,10 @@ export default function Story() {
               return (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.42, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                   className={`relative flex flex-col md:h-[224px] md:flex-row md:items-center lg:h-[200px] ${
                     isLeft ? "md:justify-start" : "md:justify-end"
                   } ${idx > 0 ? "md:-mt-[60px] lg:-mt-[56px]" : ""}`}

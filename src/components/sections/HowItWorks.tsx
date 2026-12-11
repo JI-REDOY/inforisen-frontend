@@ -109,10 +109,10 @@ export default function HowItWorks() {
       <div className="relative mx-auto w-full max-w-[980px] px-5 sm:px-6 lg:px-8">
         {/* Centered Header */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-12 max-w-2xl text-center"
         >
           <HeaderSparkles />
@@ -133,15 +133,16 @@ export default function HowItWorks() {
           {steps.map((step, idx) => (
             <motion.div
               key={step.numeral}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ y: -4 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{
-                duration: 0.45,
-                delay: idx * 0.07,
-                ease: "easeOut",
+                duration: 0.4,
+                delay: idx * 0.05,
+                ease: [0.22, 1, 0.36, 1],
               }}
-              className="group relative rounded-xl border border-[#6d4930]/60 bg-[#191615]/92 px-7 py-6 backdrop-blur-[2px] transition-all duration-300 hover:-translate-y-1 hover:border-[#f58232]/75 hover:shadow-[0_14px_34px_-10px_rgba(245,124,44,0.28)] sm:px-8 sm:py-6"
+              className="group relative rounded-xl border border-[#6d4930]/60 bg-[#191615]/95 px-7 py-6 transition-[border-color,box-shadow] duration-300 hover:border-[#f58232]/75 hover:shadow-[0_14px_34px_-10px_rgba(245,124,44,0.28)] sm:px-8 sm:py-6"
             >
               {/* Full-Card Subtle 4-Point Star Pattern matching Figma */}
               <div
