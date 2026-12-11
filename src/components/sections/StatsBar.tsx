@@ -166,7 +166,7 @@ const stats: StatItem[] = [
     target: 10561,
     glowCorner: "bl",
     renderIcon: () => (
-      <Ticket className="h-8 w-8 text-[#e8772e]" strokeWidth={1.5} />
+      <Ticket className="h-8 w-8 -rotate-12 text-[#e8772e]" strokeWidth={1.5} />
     ),
   },
 ];
@@ -228,44 +228,46 @@ export default function StatsBar() {
       id="stats"
       className="relative overflow-hidden bg-[#050403] py-16 sm:py-20 lg:py-24"
     >
-      {/* Subtle Left & Right Edge Orange Wing Glows (pure dark top, center, and bottom) */}
+      {/* Symmetrical Left & Right Edge Orange Wing Glows matching Figma */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-56 top-[36%] h-[440px] w-[540px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(218,108,36,0.34)_0%,rgba(160,72,20,0.14)_45%,transparent_72%)] blur-2xl"
+        className="pointer-events-none absolute -left-36 top-[40%] h-[420px] w-[560px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(218,108,36,0.52)_0%,rgba(165,72,18,0.24)_45%,transparent_72%)] blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-56 top-[36%] h-[440px] w-[540px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(218,108,36,0.34)_0%,rgba(160,72,20,0.14)_45%,transparent_72%)] blur-2xl"
+        className="pointer-events-none absolute -right-36 top-[40%] h-[420px] w-[560px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(218,108,36,0.52)_0%,rgba(165,72,18,0.24)_45%,transparent_72%)] blur-2xl"
       />
 
       {/* Subtle 4-Point Decorative Stars matching design */}
-      <SparkleStar className="pointer-events-none absolute left-1/2 top-8 h-3 w-3 -translate-x-4 text-[#b86730]/80" />
-      <SparkleStar className="pointer-events-none absolute left-[7%] top-[240px] hidden h-4 w-4 text-[#b86730]/75 md:block" />
-      <SparkleStar className="pointer-events-none absolute left-[25%] top-[210px] hidden h-9 w-9 text-[#8a4d24]/65 lg:block" />
-      <SparkleStar className="pointer-events-none absolute right-[7%] top-[195px] hidden h-2.5 w-2.5 text-[#b86730]/70 md:block" />
+      <SparkleStar className="pointer-events-none absolute left-1/2 top-7 h-3 w-3 -translate-x-2 text-[#b86730]/85" />
+      <SparkleStar className="pointer-events-none absolute left-[6%] top-[235px] hidden h-4 w-4 text-[#b86730]/80 md:block" />
+      <SparkleStar className="pointer-events-none absolute right-[6%] top-[135px] hidden h-2.5 w-2.5 text-[#b86730]/75 md:block" />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Top Row: Monospace Headline Left + Paragraph & CTA Right */}
-        <div className="mb-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="relative mx-auto max-w-[1060px] px-4 sm:px-6 lg:px-8">
+        {/* Top Row: Geist Mono Headline Left + Paragraph & CTA Right */}
+        <div className="mb-16 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="space-y-4 lg:col-span-6"
+            className="relative space-y-3.5 lg:col-span-6"
           >
-            <span className="inline-flex items-center rounded-full border border-[#5f432e]/70 bg-[#1f1610]/90 px-4 py-1 text-[11px] font-medium text-[#d4c4b5]">
+            <span className="inline-flex items-center rounded-md border border-[#5e3f29]/75 bg-[#1e150f]/90 px-3 py-1 text-[10px] font-medium text-[#d8894c]">
               Global Leader in SMM
             </span>
 
-            <h2 className="font-mono text-2xl font-bold tracking-tight text-[#e8772e] sm:text-[26px]">
+            <h2 className="font-mono text-[22px] font-semibold tracking-tight text-[#e8772e] sm:text-[25px]">
               #1 Global Growth Platform
             </h2>
 
-            <p className="max-w-[430px] font-mono text-lg font-medium leading-[1.45] text-white sm:text-[21px]">
+            <p className="max-w-[405px] font-mono text-[18px] font-normal leading-[1.48] text-white sm:text-[21px]">
               Join us today, and let&apos;s take your social media expertise to
               the next level!
             </p>
+
+            {/* Anchored Medium 4-Point Star directly under headline */}
+            <SparkleStar className="pointer-events-none absolute -bottom-9 left-36 hidden h-9 w-9 text-[#8a4d24]/80 sm:block" />
           </motion.div>
 
           <motion.div
@@ -311,15 +313,15 @@ export default function StatsBar() {
                 delay: idx * 0.06,
                 ease: "easeOut",
               }}
-              className="group relative flex min-h-[150px] w-[calc(50%-8px)] flex-col items-center justify-center overflow-hidden rounded-xl border border-white/[0.12] bg-[#161311]/95 px-4 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#e8772e]/60 hover:shadow-[0_14px_34px_-10px_rgba(232,119,46,0.3)] sm:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)]"
+              className="group relative flex min-h-[152px] w-[calc(50%-8px)] flex-col items-center justify-center overflow-hidden rounded-xl border border-white/[0.14] bg-[#181412]/95 px-4 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#e8772e]/65 hover:shadow-[0_14px_34px_-10px_rgba(232,119,46,0.34)] sm:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)]"
             >
               {/* Alternating Warm Corner Flare inside each card */}
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 opacity-85 transition-opacity duration-300 group-hover:opacity-100 ${
+                className={`pointer-events-none absolute inset-0 opacity-90 transition-opacity duration-300 group-hover:opacity-100 ${
                   item.glowCorner === "br"
-                    ? "bg-[radial-gradient(ellipse_at_bottom_right,rgba(232,119,46,0.34)_0%,rgba(232,119,46,0.08)_40%,transparent_70%)]"
-                    : "bg-[radial-gradient(ellipse_at_bottom_left,rgba(232,119,46,0.34)_0%,rgba(232,119,46,0.08)_40%,transparent_70%)]"
+                    ? "bg-[radial-gradient(ellipse_at_bottom_right,rgba(232,119,46,0.44)_0%,rgba(232,119,46,0.12)_42%,transparent_72%)]"
+                    : "bg-[radial-gradient(ellipse_at_bottom_left,rgba(232,119,46,0.44)_0%,rgba(232,119,46,0.12)_42%,transparent_72%)]"
                 }`}
               />
 

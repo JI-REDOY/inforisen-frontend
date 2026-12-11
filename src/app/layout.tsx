@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Roboto_Mono } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans, Poetsen_One } from "next/font/google";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -9,10 +9,16 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
 });
 
-const robotoMono = Roboto_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-roboto-mono",
+  variable: "--font-geist-mono",
+});
+
+const poetsenOne = Poetsen_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-poetsen",
 });
 
 export const metadata: Metadata = {
@@ -27,7 +33,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${robotoMono.variable}`}>
+    <html
+      lang="en"
+      className={`${jakarta.variable} ${geistMono.variable} ${poetsenOne.variable}`}
+    >
       <body className="font-sans antialiased bg-[#070605] text-white selection:bg-orange-500 selection:text-white">
         {children}
       </body>
