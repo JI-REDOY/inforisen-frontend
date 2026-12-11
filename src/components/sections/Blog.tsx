@@ -60,9 +60,9 @@ export default function Blog() {
   return (
     <section
       id="blog"
-      className="relative overflow-hidden bg-[#050403] py-16 sm:py-20 lg:py-24"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#050403] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
     >
-      <div className="relative mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[1000px] px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

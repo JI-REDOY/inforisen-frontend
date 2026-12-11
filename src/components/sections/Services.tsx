@@ -189,8 +189,8 @@ export default function Services() {
         aria-pressed={isActive}
         className={`relative flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-[12px] font-medium transition-all duration-200 cursor-pointer ${
           isActive
-            ? "bg-gradient-to-b from-[#ff9e5e] via-[#f57c2c] to-[#e46216] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_22px_-4px_rgba(245,124,44,0.65)]"
-            : "border border-[#f58232]/25 bg-[#100d0b]/95 text-zinc-200 hover:border-[#f58232]/60 hover:bg-[#19130e] hover:text-white"
+            ? "bg-gradient-to-b from-[#ff9e5e] via-[#f57c2c] to-[#e46216] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_8px_24px_-4px_rgba(245,124,44,0.7)]"
+            : "border border-[#7a4b2a]/50 bg-[#0e0c0a]/90 text-zinc-200 hover:border-[#f58232]/70 hover:bg-[#19130e] hover:text-white"
         }`}
       >
         <span
@@ -206,7 +206,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative overflow-hidden border-y border-white/[0.06] bg-[#0e0d0d] py-16 sm:py-20 lg:py-24"
+      className="relative flex flex-col justify-center overflow-hidden border-t border-white/[0.06] bg-[#0e0d0d] pt-16 pb-10 sm:pt-20 sm:pb-12 lg:min-h-[calc(100svh-66px)] lg:py-16 scroll-mt-[66px]"
     >
       {/* Botanical Pattern Background matching Figma */}
       <Image
@@ -222,7 +222,7 @@ export default function Services() {
         className="pointer-events-none absolute inset-0 bg-[#0c0b0b]/35"
       />
 
-      <div className="relative mx-auto max-w-[980px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[980px] px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -233,17 +233,17 @@ export default function Services() {
         >
           <HeaderSparkles />
 
-          <span className="inline-flex items-center rounded-full border border-[#5f432e]/70 bg-[#1f1610]/90 px-4 py-1 text-[11px] font-medium text-[#d4c4b5]">
+          <span className="inline-flex items-center rounded-md border border-[#5e3f29]/75 bg-[#1e150f]/90 px-3 py-1 text-[10px] font-medium text-[#d8894c]">
             SMM Panel Services
           </span>
 
-          <h2 className="mt-4 font-mono text-xl font-bold leading-[1.3] tracking-tight text-white sm:text-2xl lg:text-[25px]">
+          <h2 className="mt-3.5 font-mono text-[20px] font-medium leading-[1.3] tracking-tight text-white sm:text-[23px] lg:text-[24px]">
             Our Affordable{" "}
             <span className="text-[#e8772e]">SMM Panel Services</span> for Your
             Brand Success
           </h2>
 
-          <p className="mx-auto mt-3.5 max-w-[660px] text-[12px] leading-[1.65] text-[#b5aca3] sm:text-[13px]">
+          <p className="mx-auto mt-3 max-w-[640px] text-[11.5px] leading-[1.65] text-[#b5aca3] sm:text-[12.5px]">
             Our social media marketing panel services cover every major platform
             at prices starting at $0.01. Resellers, creators, and businesses use
             our panel to grow their follower base, increase engagement, and
@@ -252,7 +252,7 @@ export default function Services() {
         </motion.div>
 
         {/* Platform Tabs: 6 on Row 1, 7 on Row 2 on Desktop; Wrapping Cleanly on Mobile */}
-        <div className="mb-8 space-y-3">
+        <div className="mb-7 space-y-3">
           <div className="flex flex-wrap justify-center gap-2.5 lg:hidden">
             {platforms.map(renderTabButton)}
           </div>
@@ -275,34 +275,37 @@ export default function Services() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="relative overflow-hidden rounded-2xl border border-[#8a522d]/60 bg-[#131211]/95 px-6 pt-6 pb-0 sm:px-10 sm:pt-8 lg:px-12 shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
+            className="relative overflow-hidden rounded-2xl border border-[#8a522d]/65 bg-[#131211]/95 px-6 py-6 sm:px-10 sm:py-7 lg:px-12 lg:py-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
           >
-            {/* Subtle Matte Micro-Texture */}
+            {/* Subtle Matte Micro-Grain Texture */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.03)_1px,transparent_0)] [background-size:16px_16px] opacity-60"
+              className="pointer-events-none absolute inset-0 opacity-[0.06]"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+              }}
             />
 
-            <div className="relative grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-8">
-              {/* Left 3D Artwork (flush to bottom edge of card) */}
-              <div className="md:col-span-6 flex items-end justify-center">
+            <div className="relative grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-8">
+              {/* Left 3D Artwork (Balanced Centered Framing matching Figma) */}
+              <div className="flex items-center justify-center md:col-span-6">
                 <Image
                   src="/images/smm-panel.png"
                   alt={`Best SMM Panel for ${activePlatform.label}`}
                   width={622}
                   height={490}
-                  sizes="(max-width: 768px) 85vw, 420px"
-                  className="block h-auto w-full max-w-[380px] lg:max-w-[420px] object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.6)]"
+                  sizes="(max-width: 768px) 85vw, 450px"
+                  className="block h-auto w-full max-w-[390px] object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.6)] lg:max-w-[445px]"
                 />
               </div>
 
               {/* Right Content */}
-              <div className="md:col-span-6 self-center space-y-4 pb-8 pt-2 text-center md:py-10 md:text-left">
-                <h3 className="font-mono text-xl font-bold tracking-tight text-[#e8772e] sm:text-[22px]">
+              <div className="space-y-3.5 text-center md:col-span-6 md:text-left">
+                <h3 className="font-mono text-[18px] font-semibold tracking-tight text-[#e8772e] sm:text-[19px]">
                   Best SMM Panel for {activePlatform.label}
                 </h3>
 
-                <p className="max-w-[440px] mx-auto md:mx-0 text-[12.5px] leading-[1.7] text-[#c7c0ba] sm:text-[13.5px]">
+                <p className="mx-auto max-w-[420px] text-[12px] leading-[1.7] text-[#c7c0ba] sm:text-[12.5px] md:mx-0">
                   {activePlatform.description}
                 </p>
 
@@ -311,7 +314,7 @@ export default function Services() {
                     variant="primary"
                     size="md"
                     href="#signup"
-                    className="rounded-lg px-6 py-2.5 text-[12.5px] shadow-[0_10px_28px_-4px_rgba(245,124,44,0.58)]"
+                    className="rounded-lg px-5 py-2.5 text-[12px] shadow-[0_10px_28px_-4px_rgba(245,124,44,0.6)]"
                   >
                     <span>Our {activePlatform.label} Service</span>
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -328,7 +331,7 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
-          className="mt-10 flex justify-center"
+          className="mt-9 flex justify-center"
         >
           <Button
             variant="primary"
@@ -340,13 +343,19 @@ export default function Services() {
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
           </Button>
         </motion.div>
-      </div>
 
-      {/* Subtle Bottom Divider Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#f58232]/25 to-transparent"
-      />
+        {/* Exact Figma Glowing Orange Bottom Divider */}
+        <div className="mt-10 flex justify-center">
+          <Image
+            src="/images/section-divider.png"
+            alt=""
+            width={1024}
+            height={23}
+            aria-hidden="true"
+            className="h-auto w-full max-w-[960px] select-none object-contain opacity-90"
+          />
+        </div>
+      </div>
     </section>
   );
 }

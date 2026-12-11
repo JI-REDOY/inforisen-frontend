@@ -39,7 +39,7 @@ export default function Advantages() {
   return (
     <section
       id="advantages"
-      className="relative overflow-hidden bg-[#050403] py-16 sm:py-20 lg:py-24"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#050403] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
     >
       {/* Subtle Faint Network Grid Dots */}
       <div
@@ -47,7 +47,7 @@ export default function Advantages() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(232,119,46,0.08)_1px,transparent_0)] [background-size:28px_28px] opacity-40"
       />
 
-      <div className="relative mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[1000px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
           <motion.div

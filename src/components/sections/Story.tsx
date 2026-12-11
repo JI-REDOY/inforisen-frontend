@@ -66,7 +66,7 @@ export default function Story() {
   return (
     <section
       id="story"
-      className="relative overflow-hidden bg-[#060504] py-16 sm:py-20 lg:py-24"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#060504] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
     >
       {/* Warm Upper Ambient Glow matching Figma */}
       <div
@@ -74,7 +74,7 @@ export default function Story() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[340px] bg-[radial-gradient(ellipse_at_top,rgba(232,119,46,0.2)_0%,rgba(140,65,20,0.06)_50%,transparent_75%)]"
       />
 
-      <div className="relative mx-auto max-w-[960px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[960px] px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

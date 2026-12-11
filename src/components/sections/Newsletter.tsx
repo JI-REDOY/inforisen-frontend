@@ -77,9 +77,9 @@ export default function Newsletter() {
   return (
     <section
       id="ecosystem"
-      className="relative overflow-hidden bg-[#060504] py-12 sm:py-16"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#060504] py-12 sm:py-16 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
     >
-      <div className="relative mx-auto max-w-[1000px] space-y-6 px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[1000px] space-y-6 px-4 sm:px-6 lg:px-8">
         {/* Block 1: Pay Station Verified Payment Gateways */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}

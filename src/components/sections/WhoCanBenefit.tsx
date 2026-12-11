@@ -56,7 +56,7 @@ export default function WhoCanBenefit() {
   return (
     <section
       id="who-can-benefit"
-      className="relative overflow-hidden bg-[#060504] py-16 sm:py-20 lg:py-24"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#060504] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
     >
       {/* Subtle Right Ambient Warm Glow */}
       <div
@@ -64,7 +64,7 @@ export default function WhoCanBenefit() {
         className="pointer-events-none absolute -right-40 top-1/2 h-[380px] w-[420px] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,119,46,0.22)_0%,rgba(160,72,20,0.08)_48%,transparent_75%)] blur-2xl"
       />
 
-      <div className="relative mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[1000px] px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

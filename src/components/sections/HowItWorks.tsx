@@ -88,7 +88,7 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-hidden bg-[#060504] py-16 sm:py-20 lg:py-24"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#060504] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
     >
       {/* Exact Figma Globe-Network Background */}
       <div
@@ -106,7 +106,7 @@ export default function HowItWorks() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#060504]/50 via-transparent to-[#060504]" />
       </div>
 
-      <div className="relative mx-auto max-w-[940px] px-5 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[940px] px-5 sm:px-6 lg:px-8">
         {/* Centered Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}

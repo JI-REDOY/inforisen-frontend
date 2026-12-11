@@ -18,7 +18,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#070605]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-[66px] max-w-[1120px] items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[68px] max-w-[1220px] items-center justify-between px-6 sm:px-8">
         {/* Brand Logo */}
         <a href="#home" className="flex items-center">
           <span className="text-xl font-bold tracking-tight text-white">
@@ -63,7 +63,7 @@ export default function Navbar() {
             <span
               className={`h-[22px] w-[22px] rounded-full transition-transform duration-300 ${
                 darkMode
-                  ? "translate-x-[24px] bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)]"
+                  ? "translate-x-[24px] bg-[#fff7ed] shadow-sm"
                   : "translate-x-0 bg-orange-400"
               }`}
             />

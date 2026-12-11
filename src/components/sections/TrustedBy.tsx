@@ -53,7 +53,7 @@ export default function TrustedBy() {
   return (
     <section
       id="trusted-by"
-      className="relative overflow-hidden border-y border-white/[0.06] bg-[#090706] py-16 sm:py-20"
+      className="relative flex flex-col justify-center overflow-hidden border-y border-white/[0.06] bg-[#090706] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
     >
       {/* Atmospheric Radial Spotlight Beams matching Figma */}
       <div
@@ -65,7 +65,7 @@ export default function TrustedBy() {
         className="pointer-events-none absolute inset-0 bg-[conic-gradient(from_180deg_at_50%_0%,transparent_0deg,rgba(255,180,120,0.08)_22deg,transparent_45deg,rgba(232,119,46,0.07)_68deg,transparent_95deg)]"
       />
 
-      <div className="relative mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[1000px] px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}

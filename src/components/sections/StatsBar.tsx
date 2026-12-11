@@ -226,7 +226,7 @@ export default function StatsBar() {
   return (
     <section
       id="stats"
-      className="relative overflow-hidden bg-[#050403] py-16 sm:py-20 lg:py-24"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#050403] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
     >
       {/* Symmetrical Left & Right Edge Orange Wing Glows matching Figma */}
       <div
@@ -243,7 +243,7 @@ export default function StatsBar() {
       <SparkleStar className="pointer-events-none absolute left-[6%] top-[235px] hidden h-4 w-4 text-[#b86730]/80 md:block" />
       <SparkleStar className="pointer-events-none absolute right-[6%] top-[135px] hidden h-2.5 w-2.5 text-[#b86730]/75 md:block" />
 
-      <div className="relative mx-auto max-w-[1060px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[1060px] px-4 sm:px-6 lg:px-8">
         {/* Top Row: Geist Mono Headline Left + Paragraph & CTA Right */}
         <div className="mb-16 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div

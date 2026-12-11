@@ -10,7 +10,7 @@ export default function EarnMoney() {
   return (
     <section
       id="earn-money"
-      className="relative overflow-hidden bg-[#050403] py-16 sm:py-20 lg:py-24"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#050403] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
     >
       {/* Subtle Diagonal Warm Light Rays */}
       <div
@@ -22,7 +22,7 @@ export default function EarnMoney() {
         className="pointer-events-none absolute -top-24 right-1/4 h-[520px] w-[220px] rotate-[28deg] bg-gradient-to-b from-[#f58232]/10 via-[#f58232]/[0.03] to-transparent blur-2xl"
       />
 
-      <div className="relative mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[1000px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Copy */}
           <motion.div
