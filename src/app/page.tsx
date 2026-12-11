@@ -20,7 +20,7 @@ import Newsletter from "@/components/sections/Newsletter";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#070605] text-white">
+    <div className="min-h-screen overflow-x-clip bg-[#050403] text-white">
       <Navbar />
       <main>
         <Hero />

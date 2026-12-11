@@ -88,7 +88,7 @@ export default function Hero() {
               <Button
                 variant="outline"
                 size="md"
-                href="#register"
+                href="#signup"
                 className="min-w-[162px] rounded-lg border-[#744b2f]/80 bg-[#0d0a08]/75 px-6 py-2.5 text-[13px] font-medium text-white hover:border-[#f08336] hover:bg-[#19120d]"
               >
                 Create An Account

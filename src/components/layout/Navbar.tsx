@@ -6,8 +6,8 @@ import { Lock, Menu, X } from "lucide-react";
 const navLinks = [
   { label: "Home", href: "#home" },
   { label: "Service", href: "#services" },
-  { label: "API", href: "#features" },
-  { label: "About Us", href: "#story" },
+  { label: "API", href: "#key-features" },
+  { label: "About Us", href: "#story-intro" },
   { label: "Contact Us", href: "#footer" },
   { label: "Blog", href: "#blog" },
 ];

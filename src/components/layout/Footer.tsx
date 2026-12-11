@@ -190,27 +190,72 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Giant Outlined Wordmark + Horizon Glass Slats matching Figma */}
-      <div className="relative mt-2 w-full overflow-hidden">
-        <div className="mx-auto flex max-w-[740px] justify-center px-6">
-          <Image
-            src="/images/footer-wordmark.png"
-            alt="Inforisen"
-            width={1024}
-            height={160}
+      {/* Bottom 4K Vector Outlined Wordmark + Frosted Horizon Glass Slats */}
+      <div className="relative mt-4 w-full overflow-hidden pt-4">
+        {/* Crisp Vector Outlined Wordmark (zero pixelation at any resolution) */}
+        <div className="relative z-10 mx-auto flex max-w-[920px] justify-center px-6">
+          <svg
+            viewBox="0 0 900 185"
+            className="h-auto w-full select-none overflow-visible"
             aria-hidden="true"
-            className="h-auto w-full select-none object-contain opacity-85"
-          />
+          >
+            <defs>
+              <linearGradient
+                id="footerWordStroke"
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#ffd7a8" stopOpacity="0.92" />
+                <stop offset="55%" stopColor="#f08c3a" stopOpacity="0.88" />
+                <stop offset="100%" stopColor="#b85618" stopOpacity="0.65" />
+              </linearGradient>
+              <filter
+                id="footerWordGlow"
+                x="-10%"
+                y="-20%"
+                width="120%"
+                height="140%"
+              >
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <text
+              x="50%"
+              y="148"
+              textAnchor="middle"
+              fill="none"
+              stroke="url(#footerWordStroke)"
+              strokeWidth="2.4"
+              filter="url(#footerWordGlow)"
+              className="font-sans text-[156px] font-bold tracking-[0.02em]"
+            >
+              Inforisen
+            </text>
+          </svg>
         </div>
-        <div className="relative -mt-10 w-full sm:-mt-16">
-          <Image
-            src="/images/footer-horizon.png"
-            alt=""
-            width={1920}
-            height={220}
-            aria-hidden="true"
-            className="block h-auto w-full select-none object-cover"
-          />
+
+        {/* Silky Sunrise Horizon Glow + Razor-Sharp Frosted Glass Horizontal Slats */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none relative z-20 -mt-16 h-28 w-full sm:-mt-24 sm:h-40"
+        >
+          {/* Warm Bright Sunrise Core */}
+          <div className="absolute inset-x-0 bottom-0 h-full bg-[radial-gradient(ellipse_32%_85%_at_50%_105%,rgba(255,240,220,0.92)_0%,rgba(235,140,70,0.48)_38%,rgba(130,55,15,0.16)_65%,transparent_88%)]" />
+          {/* 6 Frosted Glass Horizontal Slats */}
+          <div className="relative flex h-full w-full flex-col">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div
+                key={i}
+                className="flex-1 border-t border-white/[0.11] bg-black/20 backdrop-blur-[4px]"
+              />
+            ))}
+          </div>
         </div>
       </div>
     </footer>
