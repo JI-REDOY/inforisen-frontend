@@ -61,14 +61,14 @@ export default function Story() {
       {/* Subtle Warm Top-Left & Bottom-Right Glows matching Figma */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 -top-24 h-[420px] w-[460px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(195,95,30,0.24)_0%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute -left-32 -top-20 h-[480px] w-[520px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(185,92,28,0.28)_0%,rgba(120,52,14,0.1)_48%,transparent_75%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -bottom-24 h-[420px] w-[460px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(195,95,30,0.24)_0%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute -right-32 -bottom-20 h-[480px] w-[520px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(185,92,28,0.28)_0%,rgba(120,52,14,0.1)_48%,transparent_75%)] blur-3xl"
       />
 
-      <div className="relative mx-auto w-full max-w-[960px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[1040px] px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -96,10 +96,10 @@ export default function Story() {
 
         {/* Staggered 4-Country Timeline matching Figma */}
         <div className="relative">
-          {/* Center Vertical Golden-Orange Line (desktop) */}
+          {/* Center Vertical Golden-Orange Line spanning exactly Dot 1 center to Dot 4 center (desktop) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-16 bottom-16 hidden w-[2px] -translate-x-1/2 bg-gradient-to-b from-[#f58232] via-[#fde68a]/80 to-[#f58232] md:block"
+            className="pointer-events-none absolute left-1/2 hidden w-[2px] -translate-x-1/2 bg-gradient-to-b from-[#f0873c] via-[#f3d9a8] via-45% to-[#df732d] md:block md:top-[112px] md:bottom-[112px] lg:top-[100px] lg:bottom-[100px]"
           />
 
           <div className="space-y-6 md:space-y-0">
@@ -112,37 +112,83 @@ export default function Story() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className={`relative flex flex-col md:flex-row ${
+                  className={`relative flex flex-col md:h-[224px] md:flex-row md:items-center lg:h-[200px] ${
                     isLeft ? "md:justify-start" : "md:justify-end"
-                  } ${idx > 0 ? "md:-mt-6" : ""}`}
+                  } ${idx > 0 ? "md:-mt-[60px] lg:-mt-[56px]" : ""}`}
                 >
-                  {/* Center Glowing Dot & Dotted Horizontal Connector */}
-                  <div
+                  {/* Center Glowing Dot sits directly ON the vertical center line */}
+                  <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center md:flex"
-                  >
-                    {isLeft && (
-                      <span className="mr-1.5 w-10 border-t border-dashed border-[#f5c784]/60" />
-                    )}
-                    <span className="h-3.5 w-3.5 rounded-full bg-[#f58232] shadow-[0_0_14px_rgba(245,130,50,0.9)]" />
-                    {!isLeft && (
-                      <span className="ml-1.5 w-10 border-t border-dashed border-[#f5c784]/60" />
-                    )}
-                  </div>
+                    className="pointer-events-none absolute left-1/2 top-1/2 z-20 hidden h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f57e2e] shadow-[0_0_14px_rgba(245,126,46,0.85)] md:block"
+                  />
 
-                  {/* Outer Glowing Bracket Wrapper + Inner Dark Card */}
+                  {/* Dotted Horizontal Connector + Tiny Arrowhead pointing from Center Dot to Card Bracket */}
+                  {isLeft ? (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-[44.5%] right-[calc(50%+10px)] top-1/2 z-10 hidden -translate-y-1/2 items-center pl-1 md:flex"
+                    >
+                      <svg
+                        viewBox="0 0 6 8"
+                        fill="currentColor"
+                        className="h-2 w-1.5 shrink-0 text-[#d8cfc7]/80"
+                      >
+                        <path d="M5.5 0.5L0.5 4L5.5 7.5V0.5Z" />
+                      </svg>
+                      <span className="h-0 flex-1 border-t border-dotted border-[#d8cfc7]/55" />
+                    </div>
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-[calc(50%+10px)] right-[44.5%] top-1/2 z-10 hidden -translate-y-1/2 items-center pr-1 md:flex"
+                    >
+                      <span className="h-0 flex-1 border-t border-dotted border-[#d8cfc7]/55" />
+                      <svg
+                        viewBox="0 0 6 8"
+                        fill="currentColor"
+                        className="h-2 w-1.5 shrink-0 text-[#d8cfc7]/80"
+                      >
+                        <path d="M0.5 0.5L5.5 4L0.5 7.5V0.5Z" />
+                      </svg>
+                    </div>
+                  )}
+
+                  {/* Outer Fading C-Bracket Wrapper + Inner Dark Card */}
                   <div
-                    className={`w-full md:w-[44%] ${
-                      isLeft
-                        ? "md:rounded-r-2xl md:border-y-2 md:border-r-2 md:border-[#f0aa66]/75 md:p-3 md:pl-0"
-                        : "md:rounded-l-2xl md:border-y-2 md:border-l-2 md:border-[#f0aa66]/75 md:p-3 md:pr-0"
+                    className={`relative w-full md:h-full md:w-[44.5%] ${
+                      isLeft ? "md:py-3 md:pr-3" : "md:py-3 md:pl-3"
                     }`}
                   >
-                    <div className="rounded-xl border border-[#7c4d2d]/55 bg-[#12100f]/95 px-6 py-5 transition-all duration-300 hover:border-[#f08336]/75">
-                      <h3 className="text-[14.5px] font-semibold tracking-tight text-[#e8772e] sm:text-[15.5px]">
+                    {/* Fading Glowing C-Bracket wrapping only the inner side & fading outward */}
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-y-0 hidden w-[140px] md:block ${
+                        isLeft
+                          ? "right-0 rounded-r-[18px] border-y-[2.5px] border-r-[2.5px] border-y-[#f4cf9d] border-r-[#e87c32]"
+                          : "left-0 rounded-l-[18px] border-y-[2.5px] border-l-[2.5px] border-y-[#f4cf9d] border-l-[#e87c32]"
+                      }`}
+                      style={{
+                        WebkitMaskImage: isLeft
+                          ? "linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0.45) 62%, rgba(0,0,0,0) 100%)"
+                          : "linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0.45) 62%, rgba(0,0,0,0) 100%)",
+                        maskImage: isLeft
+                          ? "linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0.45) 62%, rgba(0,0,0,0) 100%)"
+                          : "linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0.45) 62%, rgba(0,0,0,0) 100%)",
+                      }}
+                    />
+
+                    {/* Inner Charcoal Card with sharp outer corners & rounded inner corners */}
+                    <div
+                      className={`flex h-full flex-col justify-center rounded-xl border border-[#8c542e]/55 bg-[#100e0d]/95 px-6 py-5 transition-colors duration-300 hover:border-[#e87c32]/75 lg:px-7 lg:py-6 ${
+                        isLeft
+                          ? "md:rounded-l-none md:rounded-r-[10px]"
+                          : "md:rounded-r-none md:rounded-l-[10px]"
+                      }`}
+                    >
+                      <h3 className="text-[15.5px] font-semibold tracking-tight text-[#e87a2e] sm:text-[16.5px]">
                         {item.title}
                       </h3>
-                      <p className="mt-2 text-[11px] leading-[1.68] text-[#c7c0ba] sm:text-[11.5px]">
+                      <p className="mt-2.5 max-w-[340px] text-[11px] leading-[1.68] text-[#c7c0ba] sm:text-[11.5px]">
                         {item.description}
                       </p>
                     </div>
