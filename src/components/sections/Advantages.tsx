@@ -1,37 +1,64 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import Button from "../ui/Button";
 
-const advantages = [
+const benefitGroups = [
   {
-    title: "Direct Main Provider — Zero Middlemen",
+    title: "Digital Marketing Agencies",
     content:
-      "Every service on Inforisen is sourced directly from verified infrastructure, cutting out reseller markups so you get reliable speed and the lowest rates from $0.01/1K.",
+      "Running campaigns for multiple clients means bulk orders across different platforms every day. One unreliable SMM panel provider delays everything, and your clients notice. Our panel provides agencies with full API integration, mass ordering, and wholesale pricing, so every client order is processed from a single dashboard without manual entry; more volume, less friction, better margins.",
   },
   {
-    title: "100% Password-Free Account Safety",
+    title: "E-commerce & Local Businesses",
     content:
-      "We never ask for account passwords or admin credentials. Simply paste your public profile or post link and let our compliant delivery handle the rest safely.",
+      "Build buyer confidence on product launches and store pages with steady followers, post likes, and targeted regional engagement across Facebook, Instagram, TikTok, and Shopee without inflating paid ad spend.",
   },
   {
-    title: "Automated API & Mass Order Tools",
+    title: "Influencers & Content Creators",
     content:
-      "Place hundreds of orders simultaneously or integrate our JSON API in minutes so your agency storefront runs hands-free day and night.",
+      "Give every new Reel, Short, or video strong early engagement velocity with automatic drip-feed delivery that supports organic discovery while keeping your profile metrics natural.",
   },
   {
-    title: "Local & International Payment Convenience",
+    title: "Musicians & Artists",
     content:
-      "Fund your balance starting from $1 using bKash, Nagad, Rocket, Upay, Visa, Mastercard, or UnionPay with instant balance credit.",
+      "Promote new tracks, albums, and music videos across Spotify, SoundCloud, YouTube, and TikTok with reliable streams, plays, and listener growth tailored for independent releases.",
   },
   {
-    title: "Guaranteed Drop Refill & Live Support",
+    title: "Startups & New Brands",
     content:
-      "Eligible packages come with built-in refill guarantees backed by our 24/7 support engineers whenever you need assistance.",
+      "Establish immediate social credibility when pitching investors, partners, and early adopters by growing consistent multi-platform brand presence starting from just $0.01.",
+  },
+  {
+    title: "Non-Profits & Event Organisers",
+    content:
+      "Amplify awareness campaigns, community drives, and upcoming event announcements quickly across local and international audiences with predictable, fast-starting delivery.",
   },
 ];
+
+function LeftSparkles() {
+  return (
+    <div
+      aria-hidden="true"
+      className="mb-2.5 flex items-center justify-center gap-2 text-[#d4c4b5]/80 lg:justify-start"
+    >
+      <span className="h-1 w-1 rounded-full bg-current opacity-60" />
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5">
+        <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+      </svg>
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4 text-white">
+        <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+      </svg>
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5">
+        <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+      </svg>
+      <span className="h-1 w-1 rounded-full bg-current opacity-60" />
+    </div>
+  );
+}
 
 export default function Advantages() {
   const [openIndex, setOpenIndex] = useState<number>(0);
@@ -39,15 +66,23 @@ export default function Advantages() {
   return (
     <section
       id="advantages"
-      className="relative flex flex-col justify-center overflow-hidden bg-[#050403] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#050403] py-16 sm:py-20 lg:min-h-[calc(100svh-68px)] lg:py-20 scroll-mt-[68px]"
     >
-      {/* Subtle Faint Network Grid Dots */}
+      {/* Exact Figma Flowing Orange Contour Waves Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(232,119,46,0.08)_1px,transparent_0)] [background-size:28px_28px] opacity-40"
-      />
+        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+      >
+        <Image
+          src="/images/who-can-benefit-waves.png"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-[0.16]"
+        />
+      </div>
 
-      <div className="relative mx-auto w-full max-w-[1000px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[980px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
           <motion.div
@@ -55,20 +90,24 @@ export default function Advantages() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="space-y-4 lg:col-span-5"
+            className="space-y-3.5 text-center lg:col-span-5 lg:pt-2 lg:text-left"
           >
-            <span className="inline-flex items-center rounded-full border border-[#5f432e]/70 bg-[#1f1610]/90 px-4 py-1 text-[11px] font-medium text-[#d4c4b5]">
-              Why Choose Us
+            <LeftSparkles />
+
+            <span className="inline-flex items-center rounded-md border border-[#5e3f29]/75 bg-[#1e150f]/90 px-3 py-1 text-[10px] font-medium text-[#d8894c]">
+              Who can benefit
             </span>
 
-            <h2 className="font-mono text-2xl font-bold leading-[1.3] tracking-tight text-white sm:text-[26px]">
-              Key Advantages of{" "}
-              <span className="text-[#e8772e]">Inforisen SMM Panel</span>
+            <h2 className="font-mono text-[22px] font-medium leading-[1.35] tracking-tight text-white sm:text-[24px]">
+              <span className="text-[#e8772e]">Who Can Benefit</span> From
+              <br />
+              Our SMM Services?
             </h2>
 
-            <p className="text-[13px] leading-[1.7] text-[#b5aca3] sm:text-[13.5px]">
-              Built from the ground up for marketers, creators, and high-volume
-              resellers who value speed, honest pricing, and dependable delivery.
+            <p className="mx-auto max-w-[330px] text-[11.5px] leading-[1.65] text-[#b5aca3] sm:text-[12px] lg:mx-0">
+              From solo creators to large agencies, our panel serves anyone who
+              needs faster, more reliable social media growth at a price that
+              makes sense for their budget.
             </p>
 
             <div className="pt-2">
@@ -76,48 +115,55 @@ export default function Advantages() {
                 variant="primary"
                 size="md"
                 href="#signup"
-                className="rounded-lg px-6 py-2.5 text-[12.5px] shadow-[0_10px_28px_-4px_rgba(245,124,44,0.6)]"
+                className="rounded-lg px-6 py-2.5 text-[12px] shadow-[0_10px_28px_-4px_rgba(245,124,44,0.65)]"
               >
-                <span>Get Started Now</span>
+                <span>Don&apos;t Wait</span>
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
               </Button>
             </div>
           </motion.div>
 
-          {/* Right Interactive Accordion matching Orange Active Card */}
-          <div className="space-y-3 lg:col-span-7">
-            {advantages.map((item, idx) => {
+          {/* Right 6-Item Accordion matching Figma (+/- Orange Square Controls) */}
+          <div className="lg:col-span-7">
+            {benefitGroups.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
                 <div
                   key={item.title}
-                  className={`overflow-hidden rounded-xl transition-all duration-300 ${
+                  className={`transition-all duration-300 ${
                     isOpen
-                      ? "bg-gradient-to-b from-[#ff9a57] via-[#f57c2c] to-[#e46216] shadow-[0_14px_32px_-6px_rgba(245,124,44,0.5)]"
-                      : "border border-white/[0.08] bg-[#12100e]/90 hover:border-[#f58232]/40"
+                      ? "mb-1 overflow-hidden rounded-xl bg-gradient-to-b from-[#f78a40] via-[#ea6e22] to-[#d95712] shadow-[0_14px_34px_-6px_rgba(234,110,34,0.45)]"
+                      : "border-b border-[#6e4529]/55"
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
+                    className={`flex w-full items-center justify-between gap-4 text-left cursor-pointer ${
+                      isOpen ? "px-5 pt-5 pb-2.5 sm:px-6" : "px-3 py-4"
+                    }`}
                   >
                     <span
-                      className={`text-[14px] font-semibold tracking-tight sm:text-[15px] ${
-                        isOpen ? "text-white" : "text-zinc-100"
+                      className={`text-[13.5px] font-semibold tracking-tight sm:text-[14.5px] ${
+                        isOpen ? "text-white" : "text-zinc-100 hover:text-[#f08336]"
                       }`}
                     >
                       {item.title}
                     </span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 transition-transform duration-300 ${
+                    <span
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] transition-colors ${
                         isOpen
-                          ? "rotate-180 text-white"
-                          : "text-[#f58232]"
+                          ? "bg-white text-[#ea6e22]"
+                          : "bg-[#f08336] text-white"
                       }`}
-                      strokeWidth={2.2}
-                    />
+                    >
+                      {isOpen ? (
+                        <Minus className="h-3 w-3" strokeWidth={2.8} />
+                      ) : (
+                        <Plus className="h-3 w-3" strokeWidth={2.8} />
+                      )}
+                    </span>
                   </button>
 
                   <AnimatePresence initial={false}>
@@ -129,7 +175,7 @@ export default function Advantages() {
                         transition={{ duration: 0.25, ease: "easeOut" }}
                         className="overflow-hidden"
                       >
-                        <p className="px-5 pb-5 text-[12.5px] leading-[1.65] text-white/95 sm:text-[13px]">
+                        <p className="px-5 pb-5 text-[11.5px] leading-[1.68] text-white/95 sm:px-6 sm:text-[12px]">
                           {item.content}
                         </p>
                       </motion.div>

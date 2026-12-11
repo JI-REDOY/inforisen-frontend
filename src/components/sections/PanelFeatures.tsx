@@ -6,78 +6,120 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Button from "../ui/Button";
 
-interface FeatureItem {
-  iconSrc: string;
-  title: string;
-  description: string;
-  accent: "top" | "bottom";
-  paddedFrame?: boolean;
+function ChartBoxIcon() {
+  return (
+    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#7c4d2d]/70 bg-[#1a130e] p-2 shadow-inner">
+      <svg viewBox="0 0 32 32" fill="none" className="h-full w-full">
+        <rect x="4" y="18" width="5" height="9" rx="1.5" fill="#38bdf8" />
+        <rect x="12" y="13" width="5" height="14" rx="1.5" fill="#fbbf24" />
+        <rect x="20" y="7" width="5" height="20" rx="1.5" fill="#4ade80" />
+        <path
+          d="M5 14L13 9L18 11L26 4"
+          stroke="#f97316"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
 }
 
-const features: FeatureItem[] = [
+function RocketBoxIcon() {
+  return (
+    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#7c4d2d]/70 bg-[#120e0b] p-2 shadow-inner">
+      <svg viewBox="0 0 32 32" fill="none" className="h-full w-full">
+        <path
+          d="M23.5 8.5C19 8.5 14.2 11.2 11.6 15.2L9.2 17.6L14.4 22.8L16.8 20.4C20.8 17.8 23.5 13 23.5 8.5Z"
+          fill="#e2e8f0"
+        />
+        <path
+          d="M23.5 8.5C21.2 8.5 19.2 9.2 17.5 10.3L21.7 14.5C22.8 12.8 23.5 10.8 23.5 8.5Z"
+          fill="#38bdf8"
+        />
+        <circle cx="17.2" cy="14.8" r="2.2" fill="#3b82f6" />
+        <path d="M11.6 15.2L7.5 15.8L9.8 18.6L11.6 15.2Z" fill="#f97316" />
+        <path d="M16.8 20.4L16.2 24.5L13.4 22.2L16.8 20.4Z" fill="#f97316" />
+        <path
+          d="M9.5 19.8L6 26L12.2 22.5L9.5 19.8Z"
+          fill="#fbbf24"
+        />
+      </svg>
+    </div>
+  );
+}
+
+interface AdvantageCard {
+  title: string;
+  description: string;
+  gradientDirection: "bottom" | "top";
+  iconSrc?: string;
+  customIcon?: "chart" | "rocket";
+}
+
+const advantages: AdvantageCard[] = [
+  {
+    iconSrc: "/images/icons/icon-star.png",
+    title: "High-Quality Engagements",
+    description:
+      "Every service on our panel delivers real-looking engagement backed by both real accounts and bot-based sources, whichever fits your goal. Drop rates stay below 5% across most services, meaning the numbers you order hold after delivery. Whether you need volume at speed or quality that lasts, both options are available on the same panel.",
+    gradientDirection: "bottom",
+  },
+  {
+    customIcon: "chart",
+    title: "Wide Range of Services",
+    description:
+      "From Instagram and TikTok to LinkedIn, Spotify, Discord, Threads, and even website traffic, our SMM panel covers every major platform in one place. No need to juggle multiple providers for different campaigns.",
+    gradientDirection: "top",
+  },
+  {
+    customIcon: "rocket",
+    title: "User-Friendly Dashboard",
+    description:
+      "Everything runs from one dashboard: add funds, place orders, track deliveries, check refunds, raise support tickets, and stay updated on announcements, all from desktop or mobile. No complicated navigation, no switching between pages. First-time users find their way around without any guidance.",
+    gradientDirection: "bottom",
+  },
   {
     iconSrc: "/images/icons/icon-price-up.png",
-    title: "Cheapest Wholesale Prices",
+    title: "Cost-Effective SMM Services (From $0.01)",
     description:
-      "Direct provider rates starting from $0.01/1K so resellers and agencies maximize every order margin.",
-    accent: "bottom",
-  },
-  {
-    iconSrc: "/images/icons/icon-power.png",
-    title: "Instant Order Start",
-    description:
-      "Automated routing triggers delivery within 60 seconds across all major social platforms 24/7.",
-    accent: "top",
-  },
-  {
-    iconSrc: "/images/icons/icon-support.png",
-    title: "24/7 Dedicated Support",
-    description:
-      "Live ticket and chat specialists ready around the clock to help with orders, refills, and API setup.",
-    accent: "bottom",
-  },
-  {
-    iconSrc: "/images/icons/icon-api-box.png",
-    title: "Developer-Friendly API",
-    description:
-      "Clean JSON REST endpoints let you connect child panels, custom storefronts, and automated workflows.",
-    accent: "top",
-  },
-  {
-    iconSrc: "/images/icons/icon-clock.png",
-    title: "Smart Drip-Feed Delivery",
-    description:
-      "Schedule gradual engagement intervals to keep account growth organic and aligned with algorithms.",
-    accent: "bottom",
-    paddedFrame: true,
-  },
-  {
-    iconSrc: "/images/icons/icon-coin-arrows.png",
-    title: "Auto Refill Protection",
-    description:
-      "Eligible packages include automatic drop protection and one-click refill directly from your dashboard.",
-    accent: "top",
+      "You do not need a big budget to grow on social media. Every service on our panel starts at just $0.01, with a minimum order of 100 units, so you can test any service without overspending. Regular buyers get exclusive discounts, and bulk orders run at wholesale rates, meaning the more you order, the more you save.",
+    gradientDirection: "bottom",
   },
   {
     iconSrc: "/images/icons/icon-mobile-pay.png",
-    title: "10+ Payment Gateways",
+    title: "10+ methods Payment Systems",
     description:
-      "Instant top-ups via Visa, Mastercard, bKash, Nagad, Rocket, Upay, and verified EPS & Pay Station gateways.",
-    accent: "bottom",
+      "Pay your way with Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket, CellFin, MTB, Dmoney, MCash, and more. Whether you are paying from Bangladesh or anywhere internationally, a familiar option is always available. Every deposit is instant and fee-free, verified through Pay Station and EPS gateways.",
+    gradientDirection: "top",
   },
   {
-    iconSrc: "/images/icons/icon-order-box.png",
-    title: "Live Order Tracking",
+    iconSrc: "/images/icons/icon-power.png",
+    title: "Orders start in 1 minute",
     description:
-      "Monitor start counts, completion progress, and order logs in real time with transparent status updates.",
-    accent: "top",
+      "Most orders start within 1 minute of placement. Every service page lists its own delivery speed upfront, so you always know what to expect before ordering. No guessing, no waiting around for updates, just place your order and watch it run live from your dashboard.",
+    gradientDirection: "bottom",
   },
   {
-    iconSrc: "/images/icons/icon-star.png",
-    title: "Premium Quality Services",
+    iconSrc: "/images/icons/icon-support.png",
+    title: "Avg response under 5 minutes (24/7 Support)",
     description:
-      "High-retention followers, views, and engagements curated for creators, brands, and global resellers.",
-    accent: "bottom",
+      "Our support team is available around the clock across Telegram and Facebook. Reach us on Telegram, and most responses come back instantly maximum wait time is 5 minutes. Whether you are troubleshooting an order at midnight or managing a campaign over the weekend, someone is always ready. Support is available in English, Bangla, Hindi, and Urdu.",
+    gradientDirection: "bottom",
+  },
+  {
+    iconSrc: "/images/icons/icon-coin-arrows.png",
+    title: "Refund Opportunity",
+    description:
+      "Every order on our panel is covered. If your order fails, delivers partially, or runs into a payment issue, you are eligible for a refund, no exceptions. Submit your request directly from the dashboard or contact our support team, and the amount gets credited to your panel balance within 12 hours. Every service qualifies, no fine print.",
+    gradientDirection: "top",
+  },
+  {
+    iconSrc: "/images/icons/icon-global.png",
+    title: "Country-Specific Services",
+    description:
+      "Not all engagement is equal. Our panel offers country-specific services across 20+ countries, including the USA, UK, India, Brazil, the Arab, and more. So, your followers, likes, and views come from the audience that actually matters to your campaign.",
+    gradientDirection: "bottom",
   },
 ];
 
@@ -106,49 +148,60 @@ export default function PanelFeatures() {
   return (
     <section
       id="features"
-      className="relative flex flex-col justify-center overflow-hidden bg-[#060504] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#050403] py-16 sm:py-20 lg:min-h-[calc(100svh-68px)] lg:py-20 scroll-mt-[68px]"
     >
-      {/* Warm Center-Side Ambient Glow matching Figma 3x3 Grid */}
+      {/* Exact Figma bg-glow.png Wing Glow masked smoothly top & bottom */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-48 top-1/2 h-[440px] w-[480px] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(218,108,36,0.24)_0%,transparent_72%)] blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-48 top-1/2 h-[440px] w-[480px] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(218,108,36,0.24)_0%,transparent_72%)] blur-2xl"
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        style={{
+          maskImage:
+            "linear-gradient(to bottom, transparent 4%, black 28%, black 76%, transparent 98%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 4%, black 28%, black 76%, transparent 98%)",
+        }}
+      >
+        <Image
+          src="/images/bg-glow.png"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-75"
+        />
+      </div>
 
-      <div className="relative mx-auto w-full max-w-[1000px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[980px] px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mx-auto mb-12 max-w-2xl text-center"
+          className="mx-auto mb-11 max-w-2xl text-center"
         >
           <HeaderSparkles />
 
-          <span className="inline-flex items-center rounded-full border border-[#5f432e]/70 bg-[#1f1610]/90 px-4 py-1 text-[11px] font-medium text-[#d4c4b5]">
-            Panel Features
+          <span className="inline-flex items-center rounded-md border border-[#5e3f29]/75 bg-[#1e150f]/90 px-3 py-1 text-[10px] font-medium text-[#d8894c]">
+            The Key Power
           </span>
 
-          <h2 className="mt-4 font-mono text-xl font-bold leading-[1.35] tracking-tight text-white sm:text-2xl lg:text-[26px]">
-            Powerful <span className="text-[#e8772e]">SMM Panel Features</span>{" "}
-            Built for Scale
+          <h2 className="mt-3.5 font-mono text-[20px] font-medium leading-[1.35] tracking-tight text-white sm:text-[23px] lg:text-[25px]">
+            Advantages of Using{" "}
+            <span className="text-[#e8772e]">Our Top SMM Panels Services</span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-[620px] text-[12.5px] leading-[1.65] text-[#b5aca3] sm:text-[13.5px]">
-            Everything you need to run fast, dependable social growth campaigns
-            — engineered for speed, transparency, and reseller profitability.
+          <p className="mx-auto mt-2.5 max-w-[560px] text-[11px] leading-[1.65] text-[#b5aca3] sm:text-[12px]">
+            Every order you place on our premium SMM panel comes backed by
+            quality delivery, competitive pricing, and support that keeps your
+            campaigns running without interruption.
           </p>
         </motion.div>
 
-        {/* 3x3 Feature Cards Grid with Real Figma 3D Icons */}
+        {/* 3x3 Cards Grid with Exact Alternating Dark/Warm-Brown Gradients */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {features.map((feature, idx) => (
+          {advantages.map((item, idx) => (
             <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 18 }}
+              key={item.title}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{
@@ -156,58 +209,56 @@ export default function PanelFeatures() {
                 delay: idx * 0.04,
                 ease: "easeOut",
               }}
-              className="group relative overflow-hidden rounded-2xl border border-[#f58232]/22 bg-[#14100d]/92 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#f58232]/65 hover:shadow-[0_14px_34px_-10px_rgba(232,119,46,0.3)]"
+              className={`group relative overflow-hidden rounded-2xl border border-[#804c2a]/55 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#f08336]/80 hover:shadow-[0_14px_34px_-10px_rgba(232,119,46,0.3)] ${
+                item.gradientDirection === "top"
+                  ? "bg-gradient-to-b from-[#452613] via-[#1c110a] to-[#080604]"
+                  : "bg-gradient-to-b from-[#090705] via-[#1a100a] to-[#452613]"
+              }`}
             >
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 opacity-85 transition-opacity duration-300 group-hover:opacity-100 ${
-                  feature.accent === "top"
-                    ? "bg-[radial-gradient(ellipse_at_top,rgba(232,119,46,0.22)_0%,rgba(232,119,46,0.05)_45%,transparent_75%)]"
-                    : "bg-[radial-gradient(ellipse_at_bottom,rgba(232,119,46,0.22)_0%,rgba(232,119,46,0.05)_45%,transparent_75%)]"
-                }`}
-              />
-
               <div className="relative z-10">
-                <div
-                  className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${
-                    feature.paddedFrame
-                      ? "border border-[#7c4d2d]/70 bg-[#140f0c] p-2"
-                      : ""
-                  }`}
-                >
-                  <Image
-                    src={feature.iconSrc}
-                    alt={feature.title}
-                    width={48}
-                    height={48}
-                    className="h-full w-full rounded-xl object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)]"
-                  />
+                <div className="mb-4 transition-transform duration-300 group-hover:scale-105">
+                  {item.iconSrc ? (
+                    <Image
+                      src={item.iconSrc}
+                      alt={item.title}
+                      width={44}
+                      height={44}
+                      className="h-11 w-11 rounded-xl object-contain"
+                    />
+                  ) : item.customIcon === "chart" ? (
+                    <ChartBoxIcon />
+                  ) : (
+                    <RocketBoxIcon />
+                  )}
                 </div>
-                <h3 className="text-[15.5px] font-semibold tracking-tight text-white">
-                  {feature.title}
+
+                <h3 className="text-[14px] font-semibold leading-[1.35] tracking-tight text-[#d87c3e] sm:text-[14.5px]">
+                  {item.title}
                 </h3>
-                <p className="mt-2 text-[12px] leading-[1.65] text-[#b5aca3] sm:text-[12.5px]">
-                  {feature.description}
+
+                <p className="mt-2 text-[11px] leading-[1.65] text-[#c7c0ba] sm:text-[11.5px]">
+                  {item.description}
                 </p>
               </div>
             </motion.div>
           ))}
         </div>
 
+        {/* Bottom Centered CTA */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
-          className="mt-10 flex justify-center"
+          className="mt-9 flex justify-center"
         >
           <Button
             variant="primary"
             size="md"
             href="#signup"
-            className="rounded-lg px-7 py-2.5 text-[12.5px] shadow-[0_10px_28px_-4px_rgba(245,124,44,0.6)]"
+            className="rounded-lg px-6 py-2.5 text-[12px] shadow-[0_10px_28px_-4px_rgba(245,124,44,0.65)]"
           >
-            <span>Explore All Features</span>
+            <span>Buy Now</span>
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
           </Button>
         </motion.div>

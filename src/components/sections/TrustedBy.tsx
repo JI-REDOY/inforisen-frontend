@@ -1,38 +1,15 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
-
-const trustPlatforms = [
-  {
-    name: "Google Reviews",
-    rating: "4.9 / 5.0",
-    reviews: "1,420+ Verified Reviews",
-    accent: "text-[#fbbf24]",
-    starBg: "bg-[#fbbf24]/15 border-[#fbbf24]/35 text-[#fbbf24]",
-  },
-  {
-    name: "Trustpilot",
-    rating: "4.9 / 5.0",
-    reviews: "2,180+ Verified Reviews",
-    accent: "text-[#00b67a]",
-    starBg: "bg-[#00b67a]/15 border-[#00b67a]/35 text-[#00b67a]",
-  },
-  {
-    name: "Sitejabber",
-    rating: "4.8 / 5.0",
-    reviews: "960+ Verified Reviews",
-    accent: "text-[#38bdf8]",
-    starBg: "bg-[#38bdf8]/15 border-[#38bdf8]/35 text-[#38bdf8]",
-  },
-];
 
 function HeaderSparkles() {
   return (
     <div
       aria-hidden="true"
-      className="mb-3 flex items-center justify-center gap-2 text-[#d4c4b5]/80"
+      className="mb-2.5 flex items-center justify-center gap-2 text-[#d4c4b5]/80"
     >
       <span className="h-1 w-1 rounded-full bg-current opacity-60" />
       <svg viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5">
@@ -49,23 +26,37 @@ function HeaderSparkles() {
   );
 }
 
+function FiveOrangeStars() {
+  return (
+    <div className="mt-4 flex items-center justify-center gap-1.5 text-[#f07c2e]">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star key={i} className="h-4 w-4 fill-current sm:h-[18px] sm:w-[18px]" />
+      ))}
+    </div>
+  );
+}
+
 export default function TrustedBy() {
   return (
     <section
       id="trusted-by"
-      className="relative flex flex-col justify-center overflow-hidden border-y border-white/[0.06] bg-[#090706] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#0a0705] py-16 sm:py-20 lg:min-h-[460px] lg:py-20 scroll-mt-[68px]"
     >
-      {/* Atmospheric Radial Spotlight Beams matching Figma */}
-      <div
+      {/* Exact Figma Warm Radial Sunburst Background (Glossy Glass Pass-Through) */}
+      <Image
+        src="/images/trusted-by-bg.png"
+        alt=""
+        fill
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(232,119,46,0.22)_0%,rgba(120,58,18,0.08)_45%,transparent_75%)]"
+        sizes="100vw"
+        className="pointer-events-none object-cover object-center opacity-[0.34] saturate-110"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[conic-gradient(from_180deg_at_50%_0%,transparent_0deg,rgba(255,180,120,0.08)_22deg,transparent_45deg,rgba(232,119,46,0.07)_68deg,transparent_95deg)]"
+        className="pointer-events-none absolute inset-0 bg-[#0b0704]/45"
       />
 
-      <div className="relative mx-auto w-full max-w-[1000px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[980px] px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -75,55 +66,96 @@ export default function TrustedBy() {
         >
           <HeaderSparkles />
 
-          <span className="inline-flex items-center rounded-full border border-[#5f432e]/70 bg-[#1f1610]/90 px-4 py-1 text-[11px] font-medium text-[#d4c4b5]">
-            Trusted Worldwide
+          <span className="inline-flex items-center rounded-md border border-[#5e3f29]/75 bg-[#1e150f]/90 px-3 py-1 text-[10px] font-medium text-[#d8894c]">
+            Why Choose Us
           </span>
 
-          <h2 className="mt-4 font-mono text-xl font-bold leading-[1.35] tracking-tight text-white sm:text-2xl lg:text-[26px]">
-            Trusted by{" "}
-            <span className="text-[#e8772e]">13,500+ Marketers</span> &amp;
-            Top Review Platforms
+          <h2 className="mt-3.5 font-mono text-[21px] font-medium leading-[1.35] tracking-tight text-white sm:text-[24px]">
+            Why Users Choose Us?
           </h2>
         </motion.div>
 
+        {/* 3 Frosted Glass Rating Cards: Google, Trustpilot, facebook */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-          {trustPlatforms.map((platform, idx) => (
-            <motion.div
-              key={platform.name}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.45, delay: idx * 0.08, ease: "easeOut" }}
-              className="flex flex-col items-center justify-center rounded-2xl border border-white/[0.1] bg-[#120f0d]/85 px-6 py-7 text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#f58232]/50"
-            >
-              <div className="flex items-center gap-2.5">
-                <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-lg border ${platform.starBg}`}
-                >
-                  <Star className="h-4 w-4 fill-current" />
-                </span>
-                <span className="text-lg font-bold tracking-tight text-white">
-                  {platform.name}
-                </span>
-              </div>
+          {/* Google Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45 }}
+            className="group relative flex min-h-[168px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#b87b4e]/60 bg-white/[0.04] px-6 py-8 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#f08336]/80"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.12)_0%,transparent_45%,rgba(232,119,46,0.1)_100%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rotate-45 bg-gradient-to-t from-[#c97438]/35 via-white/[0.1] to-transparent blur-sm"
+            />
+            <div className="relative z-10 font-serif text-[34px] font-medium tracking-tight leading-none">
+              <span className="text-[#4285F4]">G</span>
+              <span className="text-[#EA4335]">o</span>
+              <span className="text-[#FBBC05]">o</span>
+              <span className="text-[#4285F4]">g</span>
+              <span className="text-[#34A853]">l</span>
+              <span className="text-[#EA4335]">e</span>
+            </div>
+            <div className="relative z-10">
+              <FiveOrangeStars />
+            </div>
+          </motion.div>
 
-              <div className="mt-3 flex items-center gap-1">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`h-3.5 w-3.5 fill-current ${platform.accent}`}
-                  />
-                ))}
-                <span className="ml-1.5 text-xs font-semibold text-white">
-                  {platform.rating}
-                </span>
-              </div>
+          {/* Trustpilot Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="group relative flex min-h-[168px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#b87b4e]/60 bg-white/[0.04] px-6 py-8 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#f08336]/80"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.12)_0%,transparent_48%,rgba(232,119,46,0.1)_100%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-36 w-16 bg-gradient-to-t from-[#c97438]/35 via-white/[0.1] to-transparent blur-sm"
+            />
+            <div className="relative z-10 flex items-center justify-center gap-2">
+              <Star className="h-7 w-7 fill-[#00B67A] text-[#00B67A]" />
+              <span className="text-[26px] font-bold tracking-tight text-white">
+                Trustpilot
+              </span>
+            </div>
+            <div className="relative z-10">
+              <FiveOrangeStars />
+            </div>
+          </motion.div>
 
-              <p className="mt-1.5 text-[11.5px] text-[#b5aca3]">
-                {platform.reviews}
-              </p>
-            </motion.div>
-          ))}
+          {/* Facebook Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, delay: 0.16 }}
+            className="group relative flex min-h-[168px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#b87b4e]/60 bg-white/[0.04] px-6 py-8 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#f08336]/80"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(225deg,rgba(255,255,255,0.12)_0%,transparent_45%,rgba(232,119,46,0.1)_100%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-10 -right-10 h-44 w-44 -rotate-45 bg-gradient-to-t from-[#c97438]/35 via-white/[0.1] to-transparent blur-sm"
+            />
+            <div className="relative z-10 text-[31px] font-extrabold tracking-tight text-[#1877F2] leading-none">
+              facebook
+            </div>
+            <div className="relative z-10">
+              <FiveOrangeStars />
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

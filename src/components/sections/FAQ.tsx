@@ -1,37 +1,69 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import Button from "../ui/Button";
 
 const faqs = [
   {
-    question: "How quickly do SMM panel orders start after placing?",
+    question: "What is an SMM panel?",
     answer:
-      "Most instant-start services begin delivering within 1 minute of placing your order. You can monitor start counts and live delivery progress right inside your Inforisen dashboard.",
+      "An SMM panel is an online platform where you can buy social media services, such as followers, likes, views, comments, and more, for platforms like Instagram, TikTok, YouTube, Facebook, and others. Resellers, agencies, and creators use SMM panels to grow social media presence faster and at a lower cost than traditional marketing.",
   },
   {
-    question: "Is it safe to use Inforisen for my social media accounts?",
+    question: "Is my account safe? Do you need my password?",
     answer:
-      "Yes. We never ask for passwords or private login access. All services only require a public link and follow gradual, compliant delivery practices to keep accounts safe.",
+      "Yes, your account stays 100% safe. We never ask for your password, login credentials, or bank details — you only share a public post or profile link when placing an order.",
   },
   {
-    question: "What is the minimum deposit and which payments are supported?",
+    question: "How fast does delivery start?",
     answer:
-      "You can deposit from as little as $1 using Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket, Upay, and other verified Pay Station and EPS gateways.",
+      "Most orders begin delivering within 1 minute of placement. Each service lists its estimated start time and speed transparently right on the order page.",
   },
   {
-    question: "Do you offer API access and Child Panels for resellers?",
+    question: "Do you offer refills?",
     answer:
-      "Yes! Every account includes free REST API access for automated order syncing, and you can also launch a branded white-label Child Panel directly from our dashboard.",
+      "Yes! Eligible services include built-in drop protection with automatic or one-click refill coverage directly from your Inforisen dashboard.",
   },
   {
-    question: "How does the 5% Deposit Bonus special offer work?",
+    question: "Can I get a refund?",
     answer:
-      "Whenever you deposit $100 or more in a single transaction, an extra 5% bonus balance is automatically credited to your Inforisen wallet right away.",
+      "Every order is protected. If an order fails, delivers partially, or hits a gateway issue, submit a request from your dashboard and the balance is refunded to your panel wallet within 12 hours.",
+  },
+  {
+    question: "What is drip feed delivery?",
+    answer:
+      "Drip feed gradually spreads larger engagement orders over time instead of delivering everything at once, keeping your social growth natural and algorithm-friendly.",
+  },
+  {
+    question: "What is the minimum order?",
+    answer:
+      "Services start at just $0.01 with a minimum order of 100 units, and you can add funds starting from $1 so you can test any campaign with zero commitment.",
   },
 ];
+
+function LeftSparkles() {
+  return (
+    <div
+      aria-hidden="true"
+      className="mb-2.5 flex items-center justify-center gap-2 text-[#d4c4b5]/80 lg:justify-start"
+    >
+      <span className="h-1 w-1 rounded-full bg-current opacity-60" />
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5">
+        <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+      </svg>
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4 text-white">
+        <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+      </svg>
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5">
+        <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+      </svg>
+      <span className="h-1 w-1 rounded-full bg-current opacity-60" />
+    </div>
+  );
+}
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number>(0);
@@ -39,19 +71,23 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="relative flex flex-col justify-center overflow-hidden bg-[#060504] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#050403] py-16 sm:py-20 lg:min-h-[calc(100svh-68px)] lg:py-20 scroll-mt-[68px]"
     >
-      {/* Subtle Moody Color Nebula Backdrop matching Figma */}
-      <div
+      {/* Exact Figma VR Cyberpunk Background Image */}
+      <Image
+        src="/images/faq-bg.jpg"
+        alt=""
+        fill
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-1/2 h-[420px] w-[480px] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(190,45,95,0.16)_0%,rgba(28,120,140,0.12)_48%,transparent_75%)] blur-3xl"
+        sizes="100vw"
+        className="pointer-events-none object-cover object-center opacity-90"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-1/3 h-[380px] w-[420px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,119,46,0.16)_0%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-[#070504]/45"
       />
 
-      <div className="relative mx-auto w-full max-w-[1000px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[980px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
           <motion.div
@@ -59,20 +95,23 @@ export default function FAQ() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="space-y-4 lg:col-span-5"
+            className="space-y-3.5 text-center lg:col-span-5 lg:pt-2 lg:text-left"
           >
-            <span className="inline-flex items-center rounded-full border border-[#5f432e]/70 bg-[#1f1610]/90 px-4 py-1 text-[11px] font-medium text-[#d4c4b5]">
-              FAQ
+            <LeftSparkles />
+
+            <span className="inline-flex items-center rounded-md border border-[#5e3f29]/75 bg-[#1e150f]/90 px-3 py-1 text-[10px] font-medium text-[#d8894c]">
+              Frequently Asked Question
             </span>
 
-            <h2 className="font-mono text-2xl font-bold leading-[1.3] tracking-tight text-white sm:text-[26px]">
-              Frequently Asked{" "}
-              <span className="text-[#e8772e]">Questions</span>
+            <h2 className="font-mono text-[22px] font-medium leading-[1.35] tracking-tight text-white sm:text-[24px]">
+              <span className="text-[#e8772e]">Most Asked Questions</span>
+              <br />
+              On Our SMM Panel
             </h2>
 
-            <p className="text-[13px] leading-[1.7] text-[#b5aca3] sm:text-[13.5px]">
-              Have questions about orders, refills, deposits, or API setup? Find
-              quick answers here or reach our 24/7 support team anytime.
+            <p className="mx-auto max-w-[300px] text-[11.5px] leading-[1.6] text-[#c7c0ba] sm:text-[12px] lg:mx-0">
+              See our replies to some of the most asked questions about SMM
+              panels.
             </p>
 
             <div className="pt-2">
@@ -80,46 +119,55 @@ export default function FAQ() {
                 variant="primary"
                 size="md"
                 href="#footer"
-                className="rounded-lg px-6 py-2.5 text-[12.5px] shadow-[0_10px_28px_-4px_rgba(245,124,44,0.6)]"
+                className="rounded-lg px-6 py-2.5 text-[12px] shadow-[0_10px_28px_-4px_rgba(245,124,44,0.65)]"
               >
-                <span>Contact Support</span>
+                <span>Contact Us</span>
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
               </Button>
             </div>
           </motion.div>
 
-          {/* Right Interactive Accordion */}
-          <div className="space-y-3 lg:col-span-7">
+          {/* Right 7-Item Accordion (1st tab open by default) */}
+          <div className="lg:col-span-7">
             {faqs.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
                 <div
                   key={item.question}
-                  className={`overflow-hidden rounded-xl transition-all duration-300 ${
+                  className={`transition-all duration-300 ${
                     isOpen
-                      ? "bg-gradient-to-b from-[#ff9a57] via-[#f57c2c] to-[#e46216] shadow-[0_14px_32px_-6px_rgba(245,124,44,0.5)]"
-                      : "border border-white/[0.08] bg-[#12100e]/90 hover:border-[#f58232]/40"
+                      ? "mb-1 overflow-hidden rounded-xl bg-gradient-to-b from-[#f78a40] via-[#ea6e22] to-[#d95712] shadow-[0_14px_34px_-6px_rgba(234,110,34,0.45)]"
+                      : "border-b border-[#6e4529]/55"
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
+                    className={`flex w-full items-center justify-between gap-4 text-left cursor-pointer ${
+                      isOpen ? "px-5 pt-5 pb-2.5 sm:px-6" : "px-3 py-4"
+                    }`}
                   >
                     <span
-                      className={`text-[14px] font-semibold tracking-tight sm:text-[15px] ${
-                        isOpen ? "text-white" : "text-zinc-100"
+                      className={`text-[13.5px] font-semibold tracking-tight sm:text-[14.5px] ${
+                        isOpen ? "text-white" : "text-zinc-100 hover:text-[#f08336]"
                       }`}
                     >
                       {item.question}
                     </span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-white" : "text-[#f58232]"
+                    <span
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] transition-colors ${
+                        isOpen
+                          ? "bg-white text-[#ea6e22]"
+                          : "bg-[#f08336] text-white"
                       }`}
-                      strokeWidth={2.2}
-                    />
+                    >
+                      {isOpen ? (
+                        <Minus className="h-3 w-3" strokeWidth={2.8} />
+                      ) : (
+                        <Plus className="h-3 w-3" strokeWidth={2.8} />
+                      )}
+                    </span>
                   </button>
 
                   <AnimatePresence initial={false}>
@@ -131,7 +179,7 @@ export default function FAQ() {
                         transition={{ duration: 0.25, ease: "easeOut" }}
                         className="overflow-hidden"
                       >
-                        <p className="px-5 pb-5 text-[12.5px] leading-[1.65] text-white/95 sm:text-[13px]">
+                        <p className="px-5 pb-5 text-[11.5px] leading-[1.68] text-white/95 sm:px-6 sm:text-[12px]">
                           {item.answer}
                         </p>
                       </motion.div>
