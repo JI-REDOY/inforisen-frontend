@@ -1,34 +1,66 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const audiences = [
-  {
-    iconSrc: "/images/icons/icon-api-box.png",
-    iconAlt: "API Reseller Integration",
-    title: "SMM Resellers & Agencies",
-    description:
-      "Connect via our high-speed REST API, automate bulk client campaigns, and unlock wholesale rates starting at $0.01/1K so your agency keeps healthy profit margins.",
-    glow: "br" as const,
-  },
-  {
-    iconSrc: "/images/icons/icon-order-box.png",
-    iconAlt: "Bulk Order Management",
-    title: "Creators & Influencers",
-    description:
-      "Build immediate social proof across YouTube, Instagram, TikTok, and Facebook with steady high-retention engagement that helps new content reach wider audiences.",
-    glow: "bl" as const,
-  },
-  {
-    iconSrc: "/images/icons/icon-global.png",
-    iconAlt: "Global Brand Reach",
-    title: "Brands & Online Businesses",
-    description:
-      "Launch product drops, strengthen brand authority, and drive consistent cross-platform visibility from a single dashboard without burning ad budgets.",
-    glow: "br" as const,
-  },
+interface KeyFeatureCard {
+  iconSrc: string;
+  iconAlt: string;
+  title: string;
+  description: string;
+  framedIcon?: boolean;
+}
+
+const featurePages: KeyFeatureCard[][] = [
+  [
+    {
+      iconSrc: "/images/icons/icon-api-box.png",
+      iconAlt: "API Integration",
+      title: "API Integration",
+      description:
+        "Our SMM panel API runs on REST with JSON response, free for all accounts, no separate signup needed. Resellers and developers can place orders, check live order status, pull the full service list, manage refills, cancel orders, and check account balance, all programmatically. Connect once and automate everything from a single integration.",
+    },
+    {
+      iconSrc: "/images/icons/icon-order-box.png",
+      iconAlt: "Mass Order",
+      title: "Mass Order",
+      description:
+        "Stop placing orders one by one. With mass ordering, you submit everything in a single go, multiple links, multiple platforms, and no volume limit. Every mass order runs at wholesale pricing, so the bigger your campaign. The more you order, the more you save.",
+    },
+    {
+      iconSrc: "/images/icons/icon-clock.png",
+      iconAlt: "Drip Feed System",
+      title: "Drip Feed System",
+      description:
+        "Our panel automatically detects order size and delivers gradually, with no manual setup needed. Larger orders trigger drip feed by default, spreading delivery over time so growth looks natural and avoids sudden spikes that could flag your account. Available across most services on the panel.",
+      framedIcon: true,
+    },
+  ],
+  [
+    {
+      iconSrc: "/images/icons/icon-power.png",
+      iconAlt: "Instant Order Start",
+      title: "Instant Order Start",
+      description:
+        "Automated provider routing triggers order processing within 60 seconds of submission across 12 major social platforms, ensuring fast turnaround for time-sensitive creator drops and client campaigns.",
+    },
+    {
+      iconSrc: "/images/icons/icon-coin-arrows.png",
+      iconAlt: "Auto Refill Protection",
+      title: "Auto Refill Protection",
+      description:
+        "Eligible high-retention services include automated drop monitoring and one-click refill coverage directly from your order history so your campaign numbers stay stable over time.",
+    },
+    {
+      iconSrc: "/images/icons/icon-support.png",
+      iconAlt: "24/7 Live Support",
+      title: "24/7 Live Support",
+      description:
+        "Reach our dedicated support specialists around the clock via dashboard tickets for rapid assistance with API integration, custom bulk orders, payment verification, or refill inquiries.",
+    },
+  ],
 ];
 
 function HeaderSparkles() {
@@ -53,84 +85,136 @@ function HeaderSparkles() {
 }
 
 export default function WhoCanBenefit() {
+  const [page, setPage] = useState(0);
+
+  const handlePrev = () => {
+    setPage((prev) => (prev === 0 ? featurePages.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setPage((prev) => (prev === featurePages.length - 1 ? 0 : prev + 1));
+  };
+
   return (
     <section
-      id="who-can-benefit"
-      className="relative flex flex-col justify-center overflow-hidden bg-[#060504] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
+      id="key-features"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#050403] pt-24 pb-16 sm:pt-28 sm:pb-20 lg:min-h-[calc(100svh-68px)] lg:pt-28 lg:pb-20 scroll-mt-[68px]"
     >
-      {/* Subtle Right Ambient Warm Glow */}
+      {/* Subtle Asymmetric Warm Ambient Glows matching Figma */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-1/2 h-[380px] w-[420px] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,119,46,0.22)_0%,rgba(160,72,20,0.08)_48%,transparent_75%)] blur-2xl"
+        className="pointer-events-none absolute -left-40 bottom-10 h-[360px] w-[420px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(195,95,30,0.22)_0%,transparent_72%)] blur-2xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 top-20 h-[380px] w-[440px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(195,95,30,0.24)_0%,transparent_72%)] blur-2xl"
       />
 
-      <div className="relative mx-auto w-full max-w-[1000px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[980px] px-4 sm:px-6 lg:px-8">
+        {/* Centered Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mx-auto mb-12 max-w-2xl text-center"
+          className="mx-auto mb-11 max-w-2xl text-center"
         >
           <HeaderSparkles />
 
-          <span className="inline-flex items-center rounded-full border border-[#5f432e]/70 bg-[#1f1610]/90 px-4 py-1 text-[11px] font-medium text-[#d4c4b5]">
-            Who Can Benefit
+          <span className="inline-flex items-center rounded-md border border-[#5e3f29]/75 bg-[#1e150f]/90 px-3 py-1 text-[10px] font-medium text-[#d8894c]">
+            Key Features
           </span>
 
-          <h2 className="mt-4 font-mono text-xl font-bold leading-[1.35] tracking-tight text-white sm:text-2xl lg:text-[26px]">
-            Who Can Benefit From{" "}
-            <span className="text-[#e8772e]">Our SMM Panel?</span>
+          <h2 className="mt-3.5 font-mono text-[20px] font-medium leading-[1.35] tracking-tight text-white sm:text-[23px] lg:text-[25px]">
+            Key Features of{" "}
+            <span className="text-[#e8772e]">Our SMM Panel</span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-[600px] text-[12.5px] leading-[1.65] text-[#b5aca3] sm:text-[13.5px]">
-            Whether you manage hundreds of client accounts or grow your own
-            personal brand, Inforisen scales smoothly to fit your workflow.
+          <p className="mx-auto mt-3 max-w-[540px] text-[11.5px] leading-[1.65] text-[#b5aca3] sm:text-[12px]">
+            From API integration to drip-feed control, every feature in our SMM
+            panel is built to give resellers, creators, and agencies full
+            control over how their orders run.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {audiences.map((item, idx) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.45,
-                delay: idx * 0.08,
-                ease: "easeOut",
-              }}
-              className="group relative overflow-hidden rounded-2xl border border-[#f58232]/25 bg-[#131110]/95 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#f58232]/65 hover:shadow-[0_14px_34px_-10px_rgba(232,119,46,0.28)] sm:p-7"
-            >
+        {/* 3 Feature Cards */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={page}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
+            className="grid grid-cols-1 gap-5 md:grid-cols-3"
+          >
+            {featurePages[page].map((item) => (
               <div
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 opacity-80 transition-opacity duration-300 group-hover:opacity-100 ${
-                  item.glow === "br"
-                    ? "bg-[radial-gradient(ellipse_at_bottom_right,rgba(232,119,46,0.26)_0%,rgba(232,119,46,0.06)_42%,transparent_72%)]"
-                    : "bg-[radial-gradient(ellipse_at_bottom_left,rgba(232,119,46,0.26)_0%,rgba(232,119,46,0.06)_42%,transparent_72%)]"
-                }`}
-              />
-
-              <div className="relative z-10">
-                <div className="mb-4 h-12 w-12 transition-transform duration-300 group-hover:scale-110">
+                key={item.title}
+                className="group flex min-h-[295px] flex-col rounded-2xl border-[1.5px] border-[#9a623a]/80 bg-[#1e1b1a]/95 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#f08336] hover:shadow-[0_14px_34px_-10px_rgba(232,119,46,0.28)] sm:p-7"
+              >
+                <div
+                  className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${
+                    item.framedIcon
+                      ? "border-[1.5px] border-[#8c5733] bg-[#171413] p-2"
+                      : ""
+                  }`}
+                >
                   <Image
                     src={item.iconSrc}
                     alt={item.iconAlt}
                     width={48}
                     height={48}
-                    className="h-12 w-12 rounded-xl object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.5)]"
+                    className="h-full w-full rounded-xl object-contain"
                   />
                 </div>
-                <h3 className="text-[16px] font-semibold tracking-tight text-white">
+
+                <h3 className="text-[15px] font-semibold tracking-tight text-[#e8772e] sm:text-[16px]">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-[12.5px] leading-[1.65] text-[#b5aca3]">
+
+                <p className="mt-2.5 text-[11.5px] leading-[1.68] text-[#c7c0ba] sm:text-[12px]">
                   {item.description}
                 </p>
               </div>
-            </motion.div>
-          ))}
+            ))}
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Bottom Carousel Navigation matching Figma (< — >) */}
+        <div className="mt-8 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous features"
+            className="flex h-7 w-7 items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-white cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" strokeWidth={2} />
+          </button>
+
+          <div className="flex items-center gap-2">
+            {featurePages.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setPage(idx)}
+                aria-label={`Show feature set ${idx + 1}`}
+                className={`h-[3px] rounded-full transition-all duration-300 cursor-pointer ${
+                  page === idx
+                    ? "w-7 bg-[#f08336] shadow-[0_0_10px_rgba(240,131,54,0.8)]"
+                    : "w-3 bg-white/25 hover:bg-white/50"
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next features"
+            className="flex h-7 w-7 items-center justify-center rounded-full text-[#e8772e] transition-colors hover:text-[#ffa25c] cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" strokeWidth={2} />
+          </button>
         </div>
       </div>
     </section>

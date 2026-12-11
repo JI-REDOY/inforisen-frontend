@@ -60,7 +60,7 @@ const steps: StepItem[] = [
 ];
 
 const starTileSvg = encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><path d='M10 2L11.7 8.3L18 10L11.7 11.7L10 18L8.3 11.7L2 10L8.3 8.3L10 2Z' fill='rgba(255,255,255,0.06)'/></svg>`
+  `<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M11 2L13 9L20 11L13 13L11 20L9 13L2 11L9 9L11 2Z' fill='rgba(255,255,255,0.05)'/></svg>`
 );
 
 function HeaderSparkles() {
@@ -88,40 +88,40 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative flex flex-col justify-center overflow-hidden bg-[#060504] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#050403] py-16 sm:py-20 lg:min-h-[calc(100svh-68px)] lg:py-20 scroll-mt-[68px]"
     >
       {/* Exact Figma Globe-Network Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[260px] bottom-8 flex items-center justify-center overflow-hidden"
+        className="pointer-events-none absolute inset-x-0 top-[210px] bottom-2 flex items-center justify-center overflow-hidden"
       >
         <Image
           src="/images/how-it-works-bg.png"
           alt=""
           width={1024}
           height={751}
-          sizes="(max-width: 1024px) 95vw, 820px"
-          className="h-auto w-full max-w-[820px] select-none object-contain opacity-[0.18]"
+          sizes="(max-width: 1024px) 95vw, 860px"
+          className="h-auto w-full max-w-[860px] select-none object-contain opacity-[0.22]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#060504]/50 via-transparent to-[#060504]" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050403] to-transparent" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-[940px] px-5 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[980px] px-5 sm:px-6 lg:px-8">
         {/* Centered Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mx-auto mb-14 max-w-2xl text-center"
+          className="mx-auto mb-12 max-w-2xl text-center"
         >
           <HeaderSparkles />
 
-          <span className="inline-flex items-center rounded-full border border-[#5f432e]/70 bg-[#1f1610]/90 px-4 py-1 text-[11px] font-medium text-[#d4c4b5]">
+          <span className="inline-flex items-center rounded-md border border-[#5e3f29]/75 bg-[#1e150f]/90 px-3 py-1 text-[10px] font-medium text-[#d8894c]">
             How does SMM Panel Work?
           </span>
 
-          <h2 className="mt-4 font-mono text-xl font-bold leading-[1.35] tracking-tight text-white sm:text-2xl lg:text-[26px]">
+          <h2 className="mt-3.5 font-mono text-[20px] font-medium leading-[1.35] tracking-tight text-white sm:text-[23px] lg:text-[25px]">
             Want To Start Placing Orders On Our Panel?
             <br />
             <span className="text-[#e8772e]">Follow These Easy Steps.</span>
@@ -129,7 +129,7 @@ export default function HowItWorks() {
         </motion.div>
 
         {/* 5 Step Cards (2x2 + 1 on Left) */}
-        <div className="grid grid-cols-1 gap-6 pl-3 md:grid-cols-2 md:gap-x-8 md:gap-y-7">
+        <div className="grid grid-cols-1 gap-6 pl-3 md:grid-cols-2 md:gap-x-10 md:gap-y-7">
           {steps.map((step, idx) => (
             <motion.div
               key={step.numeral}
@@ -141,33 +141,33 @@ export default function HowItWorks() {
                 delay: idx * 0.07,
                 ease: "easeOut",
               }}
-              className="group relative rounded-2xl border border-[#5c4330]/55 bg-[#151311]/88 backdrop-blur-[2px] px-8 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#f58232]/65 hover:shadow-[0_14px_34px_-10px_rgba(245,124,44,0.28)] sm:px-9 sm:py-7"
+              className="group relative rounded-xl border border-[#6d4930]/60 bg-[#191615]/92 px-7 py-6 backdrop-blur-[2px] transition-all duration-300 hover:-translate-y-1 hover:border-[#f58232]/75 hover:shadow-[0_14px_34px_-10px_rgba(245,124,44,0.28)] sm:px-8 sm:py-6"
             >
-              {/* 4-Point Star Grid Pattern fading from top-right */}
+              {/* Full-Card Subtle 4-Point Star Pattern matching Figma */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-2xl"
+                className="pointer-events-none absolute inset-0 rounded-xl"
                 style={{
                   backgroundImage: `url("data:image/svg+xml,${starTileSvg}")`,
-                  backgroundSize: "20px 20px",
+                  backgroundSize: "22px 22px",
                   maskImage:
-                    "radial-gradient(ellipse at top right, rgba(0,0,0,0.95) 10%, rgba(0,0,0,0.4) 50%, transparent 80%)",
+                    "linear-gradient(225deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 55%, rgba(0,0,0,0.25) 100%)",
                   WebkitMaskImage:
-                    "radial-gradient(ellipse at top right, rgba(0,0,0,0.95) 10%, rgba(0,0,0,0.4) 50%, transparent 80%)",
+                    "linear-gradient(225deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 55%, rgba(0,0,0,0.25) 100%)",
                 }}
               />
 
               {/* Overhanging Orange Roman Numeral Badge */}
-              <div className="absolute -left-3.5 top-6 flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-b from-[#ff9e5e] via-[#f57c2c] to-[#e46216] text-[11px] font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_14px_rgba(245,124,44,0.55)] transition-transform duration-300 group-hover:scale-105">
+              <div className="absolute -left-[13px] top-[24px] flex h-[26px] w-[26px] items-center justify-center rounded-[5px] bg-gradient-to-b from-[#ff9e5e] via-[#f57c2c] to-[#e46216] text-[10.5px] font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_14px_rgba(245,124,44,0.6)] transition-transform duration-300 group-hover:scale-105">
                 {step.numeral}
               </div>
 
               <div className="relative z-10 flex h-full flex-col justify-between">
                 <div>
-                  <h3 className="text-[17px] font-semibold tracking-tight text-white sm:text-[18px]">
+                  <h3 className="text-[16px] font-semibold tracking-tight text-white sm:text-[17px]">
                     {step.title}
                   </h3>
-                  <p className="mt-2 min-h-[38px] text-[12px] leading-[1.6] text-[#a9a19a] sm:text-[12.5px]">
+                  <p className="mt-2 min-h-[36px] text-[11.5px] leading-[1.6] text-[#a9a19a] sm:text-[12px]">
                     {step.description}
                   </p>
                 </div>
@@ -178,7 +178,7 @@ export default function HowItWorks() {
                       variant="primary"
                       size="sm"
                       href={step.ctaHref}
-                      className="rounded-lg px-5 py-2.5 text-[12px] shadow-[0_8px_22px_-4px_rgba(245,124,44,0.6)]"
+                      className="rounded-lg px-5 py-2.5 text-[11.5px] shadow-[0_8px_22px_-4px_rgba(245,124,44,0.65)]"
                     >
                       <Lock className="h-3.5 w-3.5" strokeWidth={2} />
                       <span>{step.ctaLabel}</span>
@@ -186,7 +186,7 @@ export default function HowItWorks() {
                   ) : (
                     <a
                       href={step.ctaHref}
-                      className="inline-flex items-center justify-center rounded-lg border border-[#b56730]/65 bg-[#18130f]/80 px-5 py-2.5 text-[12px] font-medium text-[#e8853a] transition-all duration-200 hover:border-[#f58232] hover:bg-[#f58232]/15 hover:text-[#ffa25c]"
+                      className="inline-flex items-center justify-center rounded-lg border border-[#8f562e]/75 bg-[#14110f]/75 px-5 py-2.5 text-[11.5px] font-medium text-[#e58138] transition-all duration-200 hover:border-[#f58232] hover:bg-[#f58232]/15 hover:text-[#ffa25c]"
                     >
                       {step.ctaLabel}
                     </a>
@@ -203,13 +203,13 @@ export default function HowItWorks() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.45, delay: 0.15, ease: "easeOut" }}
-          className="mt-12 flex justify-center"
+          className="mt-10 flex justify-center"
         >
           <Button
             variant="primary"
             size="md"
             href="#signup"
-            className="rounded-lg px-7 py-2.5 text-[12.5px] shadow-[0_10px_28px_-4px_rgba(245,124,44,0.6)]"
+            className="rounded-lg px-6 py-2.5 text-[12px] shadow-[0_10px_28px_-4px_rgba(245,124,44,0.65)]"
           >
             <span>Get Started</span>
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />

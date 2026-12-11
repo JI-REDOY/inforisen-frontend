@@ -31,7 +31,7 @@ export default function PaymentMethods() {
   return (
     <section
       id="payments"
-      className="relative flex flex-col justify-center overflow-hidden bg-[#050403] py-16 sm:py-20 lg:min-h-[calc(100svh-66px)] lg:py-20 scroll-mt-[66px]"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#050403] py-16 sm:py-20 lg:min-h-[calc(100svh-68px)] lg:py-20 scroll-mt-[68px]"
     >
       <div className="relative mx-auto w-full max-w-[1000px] px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}
@@ -40,15 +40,15 @@ export default function PaymentMethods() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mx-auto max-w-2xl text-center"
+          className="relative z-10 mx-auto max-w-2xl text-center"
         >
           <HeaderSparkles />
 
-          <span className="inline-flex items-center rounded-full border border-[#5f432e]/70 bg-[#1f1610]/90 px-4 py-1 text-[11px] font-medium text-[#d4c4b5]">
+          <span className="inline-flex items-center rounded-md border border-[#5e3f29]/75 bg-[#1e150f]/90 px-3 py-1 text-[10px] font-medium text-[#d8894c]">
             Payment Methods
           </span>
 
-          <h2 className="mt-4 font-mono text-xl font-bold leading-[1.35] tracking-tight sm:text-2xl lg:text-[26px]">
+          <h2 className="mt-3.5 font-mono text-[20px] font-medium leading-[1.35] tracking-tight sm:text-[23px] lg:text-[25px]">
             <span className="text-[#e8772e]">10+ Payment Methods Available</span>
             <br />
             <span className="text-white">
@@ -56,7 +56,7 @@ export default function PaymentMethods() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-3.5 max-w-[650px] text-[12px] leading-[1.65] text-[#b5aca3] sm:text-[13px]">
+          <p className="mx-auto mt-3 max-w-[590px] text-[11.5px] leading-[1.65] text-[#b5aca3] sm:text-[12px]">
             Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket,
             Upay, OK Wallet, Tap, Islamic Wallet, CellFin, MTB, CityTouch,
             Dmoney, MCash, DBL Nexus, and MeghnaPlay — all accepted. Every
@@ -68,7 +68,7 @@ export default function PaymentMethods() {
               variant="primary"
               size="md"
               href="#signup"
-              className="rounded-lg px-6 py-2.5 text-[12.5px] shadow-[0_10px_28px_-4px_rgba(245,124,44,0.6)]"
+              className="rounded-lg px-6 py-2.5 text-[12px] shadow-[0_10px_28px_-4px_rgba(245,124,44,0.65)]"
             >
               <span>Create An Account</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -76,22 +76,16 @@ export default function PaymentMethods() {
           </div>
         </motion.div>
 
-        {/* 3D Orbit Rings & Payment Logos */}
+        {/* 3D Orbit Rings & 8 Payment Logos (exact Figma PNG without extra CSS rings) */}
         <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          initial={{ opacity: 0, y: 20, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: "easeOut" }}
-          className="relative mx-auto mt-4 max-w-[920px] sm:mt-6"
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="relative mx-auto mt-2 max-w-[960px] sm:mt-4"
         >
-          {/* Subtle Warm Ambient Glow Under Orbit */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-10 top-6 bottom-6 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,119,46,0.12)_0%,rgba(140,65,20,0.05)_48%,transparent_75%)] blur-2xl"
-          />
-
           <motion.div
-            animate={{ y: [0, -5, 0] }}
+            animate={{ y: [0, -4, 0] }}
             transition={{
               duration: 5.5,
               repeat: Infinity,
@@ -104,8 +98,8 @@ export default function PaymentMethods() {
               alt="Supported International and Local Payment Methods"
               width={1024}
               height={402}
-              sizes="(max-width: 1024px) 95vw, 920px"
-              className="h-auto w-full select-none object-contain drop-shadow-[0_0_24px_rgba(255,255,255,0.06)]"
+              sizes="(max-width: 1024px) 95vw, 960px"
+              className="h-auto w-full select-none object-contain"
             />
           </motion.div>
         </motion.div>
